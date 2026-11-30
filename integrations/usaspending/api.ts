@@ -112,8 +112,8 @@ export function toAward(r: Record<string, unknown>, pricing: string): Award {
   };
 }
 
-/** New contract awards to small businesses with one pricing code, signed in [start, end]. */
-export async function newAwards(code: string, start: string, end: string, maxPages: number): Promise<Award[]> {
+/** New contract awards to small businesses with one pricing code, signed in [start, end], worth at least `minAmount`. */
+export async function newAwards(code: string, start: string, end: string, maxPages: number, minAmount = 0): Promise<Award[]> {
   const out: Award[] = [];
   for (let page = 1; page <= maxPages; page++) {
     const res = await post<{ results: Array<Record<string, unknown>>; page_metadata?: { hasNext?: boolean } }>("/search/spending_by_award/", {
@@ -122,6 +122,7 @@ export async function newAwards(code: string, start: string, end: string, maxPag
         time_period: [{ start_date: start, end_date: end, date_type: "new_awards_only" }],
         recipient_type_names: ["small_business"],
         contract_pricing_type_codes: [code],
+        ...(minAmount > 0 ? { award_amounts: [{ lower_bound: minAmount }] } : {}),
       },
       fields: FIELDS,
       limit: 100,

@@ -35,11 +35,12 @@ settings:
     # Cost-type: R award fee, S no fee, T cost sharing, U fixed fee, V incentive fee. Y T&M, Z labor hours.
     pricing_codes: [R, S, T, U, V, Y, Z]
     max_pages: 20            # per pricing code, 100 awards a page
-    max_lookups: 400         # recipients counted per run; the rest wait for the next run
+    max_lookups: 200         # recipients counted per run, best first; the rest wait for the next run
+    min_award: 150000        # skip awards below this (mostly small T&M orders)
     max_window_awards: 6     # more new awards than this in the window reads as an established firm
     min_score: 0
     concurrency: 2
-    min_interval_ms: 600     # at least this long between API calls; the API drops clients that burst
+    min_interval_ms: 2000    # at least this long between API calls. Faster than about 30 a minute and the API drops us for a few minutes
     weights:
       first_cost_type: 40    # no cost-type contract before this one
       first_cost_type_days: 120

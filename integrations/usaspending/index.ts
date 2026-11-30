@@ -100,11 +100,12 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
   const lookbackDays = Number(s.lookback_days ?? 120);
   const codes = list(s.pricing_codes, Object.keys(PRICING)).filter((c) => PRICING[c]);
   const maxPages = Number(s.max_pages ?? 20);
-  const maxLookups = Number(s.max_lookups ?? 300);
+  const minAward = Number(s.min_award ?? 150_000);
+  const maxLookups = Number(s.max_lookups ?? 200);
   const maxWindowAwards = Number(s.max_window_awards ?? 6);
   const minScore = Number(s.min_score ?? 0);
   const concurrency = Number(s.concurrency ?? 2);
-  pace(Number(s.min_interval_ms ?? 400));
+  pace(Number(s.min_interval_ms ?? 2000));
   const exclude = new RegExp(String(s.exclude_names ?? "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS"), "i");
   const weights = weightsFrom(s.weights);
   const now = new Date();
@@ -120,7 +121,7 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
   };
 
   const awards: Award[] = [];
-  for (const code of codes) awards.push(...(await newAwards(code, start, end, maxPages)));
+  for (const code of codes) awards.push(...(await newAwards(code, start, end, maxPages, minAward)));
 
   const fresh = groupByRecipient(awards).filter((g) => !seen[g.key] && !seenNames[cleanName(g.best.name)]);
   for (const g of fresh.filter((g) => exclude.test(g.best.name))) mark(g, "excluded name");
@@ -135,9 +136,18 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
   await mapLimit(candidates, concurrency, async (g) => {
     const a = g.best;
     const before = dayBefore(g.earliest);
-    const [priorContracts, priorCostType] = a.uei
-      ? await Promise.all([countContracts(a.uei, FY2021, before), countContracts(a.uei, FY2008, before, costCodes)])
-      : [null, null];
+    // The cost-type history only matters for firms under the contract ceiling, so skip that call for the rest.
+    const ceiling = weights.prior_contracts.at(-1)?.max ?? Infinity;
+    let priorContracts: number | null = null;
+    let priorCostType: number | null = null;
+    try {
+      priorContracts = a.uei ? await countContracts(a.uei, FY2021, before) : null;
+      priorCostType = a.uei && priorContracts !== null && priorContracts <= ceiling ? await countContracts(a.uei, FY2008, before, costCodes) : null;
+    } catch (err) {
+      // Not marked seen, so the next run tries again.
+      console.warn(`[usaspending] lookup ${a.uei} failed: ${err instanceof Error ? err.message : err}`);
+      return;
+    }
     const facts: Facts = {
       pricing: a.pricing,
       phase2: g.phase2,
