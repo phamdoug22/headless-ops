@@ -73,7 +73,8 @@ settings:
       min_award: 250000          # a fee base worth chasing
       max_award: 20000000        # a firm with any award over this is left out before lookups: likely has its own back office
       max_pages: 100             # per code, 100 awards a page, biggest first. U is about 80 pages
-      max_lookups: 120           # recipients checked per run, ended and biggest first; the rest wait for the next run
+      max_lookups: 120           # recipients checked per run, ended first, then $250k to $10M biggest first, then over $10M; the rest wait
+      check_last_over: 10000000  # awards over this are checked after the smaller ones
       max_window_awards: 27      # more fee-bearing awards than this reads as an established firm
       check_parent: true         # drop subsidiaries whose USAspending profile names another parent
       min_score: 0

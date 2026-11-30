@@ -8,7 +8,7 @@ vi.hoisted(() => {
 import { appendJsonl } from "../../src/persist.ts";
 import { DATA_DIR } from "../../src/env.ts";
 import { toAward } from "./api.ts";
-import { HELD_EVENT, oldEnough, pullHeld } from "./held.ts";
+import { HELD_EVENT, lookupOrder, oldEnough, pullHeld, type HeldGroup } from "./held.ts";
 import { DEFAULT_HELD_WEIGHTS, agencyShort, heldHook, scoreHeld, type HeldFacts } from "./held-score.ts";
 import { pull, top } from "./index.ts";
 
@@ -187,6 +187,15 @@ describe("held-money score", () => {
     );
     expect(agencyShort("Some New Agency")).toBe("Federal");
     for (const h of [heldHook(a, NOW), heldHook({ ...a, endDate: undefined }, NOW)]) expect(h).not.toMatch(/[—·]/);
+  });
+
+  it("checks ended $250k to $10M awards first, ended ones over $10M next, then running ones", () => {
+    const g = (key: string, amount: number, endDate: string): HeldGroup => {
+      const a = { ...toAward({ generated_internal_id: key }, "U"), amount, endDate };
+      return { key, awards: [a], best: a };
+    };
+    const groups = [g("run-small", 3_000_000, "2028-01-01"), g("ended-big", 18_000_000, "2025-01-01"), g("ended-1m", 1_000_000, "2025-01-01"), g("ended-9m", 9_000_000, "2025-01-01"), g("run-big", 15_000_000, "2028-01-01")];
+    expect(groups.sort(lookupOrder(NOW, 10_000_000)).map((x) => x.key)).toEqual(["ended-9m", "ended-1m", "ended-big", "run-small", "run-big"]);
   });
 
   it("treats a contract as old enough when ended or started 2+ years ago", () => {

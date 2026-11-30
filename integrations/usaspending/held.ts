@@ -40,6 +40,12 @@ export function oldEnough(a: Award, now: Date, minStartAgeDays: number): boolean
   return !!start && now.getTime() - Date.parse(`${start}T00:00:00Z`) >= minStartAgeDays * 86_400_000;
 }
 
+/** Who gets the limited lookups first: ended contracts, then awards up to `checkLastOver`, then the biggest award. */
+export function lookupOrder(now: Date, checkLastOver: number): (a: HeldGroup, b: HeldGroup) => number {
+  const big = (g: HeldGroup) => Number(g.best.amount > checkLastOver);
+  return (a, b) => Number(isEnded(b.best.endDate, now)) - Number(isEnded(a.best.endDate, now)) || big(a) - big(b) || b.best.amount - a.best.amount;
+}
+
 const list = (v: unknown, fallback: string[]) => (Array.isArray(v) ? (v as string[]) : fallback);
 
 /**
@@ -55,6 +61,7 @@ export async function pullHeld(ctx: PullContext, now = new Date()): Promise<Sign
   const maxPages = Number(h.max_pages ?? 100);
   const minAward = Number(h.min_award ?? 250_000);
   const maxAward = Number(h.max_award ?? 20_000_000);
+  const checkLastOver = Number(h.check_last_over ?? 10_000_000);
   const maxLookups = Number(h.max_lookups ?? 120);
   const maxWindowAwards = Number(h.max_window_awards ?? 27);
   const minScore = Number(h.min_score ?? 0);
@@ -86,7 +93,7 @@ export async function pullHeld(ctx: PullContext, now = new Date()): Promise<Sign
   const tooBig = (g: HeldGroup) => g.awards.some((a) => a.amount > maxAward);
   const candidates = fresh
     .filter((g) => !exclude.test(g.best.name) && g.awards.length <= maxWindowAwards && !tooBig(g))
-    .sort((a, b) => Number(isEnded(b.best.endDate, now)) - Number(isEnded(a.best.endDate, now)) || b.best.amount - a.best.amount)
+    .sort(lookupOrder(now, checkLastOver))
     .slice(0, maxLookups);
 
   const ceiling = weights.prior_contracts.at(-1)?.max ?? Infinity;
