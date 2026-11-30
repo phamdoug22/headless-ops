@@ -1,0 +1,357 @@
+{
+    "spending_level": "awards",
+    "limit": 8,
+    "results": [
+        {
+            "internal_id": 298616130,
+            "Award ID": "FA881822F0014",
+            "Recipient Name": "ASRC FEDERAL SYSTEM SOLUTIONS LLC",
+            "Recipient UEI": "FD7JDCJ4AMF9",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "MD",
+                "state_name": "Maryland",
+                "city_name": "BELTSVILLE",
+                "county_code": "033",
+                "county_name": "PRINCE GEORGE'S",
+                "address_line1": "7000 MUIRKIRK MEADOWS DR",
+                "address_line2": "STE 100",
+                "address_line3": null,
+                "congressional_code": "04",
+                "zip4": "6351",
+                "zip5": "20705",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2022-03-17",
+            "Start Date": "2022-03-18",
+            "End Date": "2024-11-30",
+            "Award Amount": 6122782.0,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Air Force",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AC23",
+                "description": "NATIONAL DEFENSE R&D SERVICES; ATOMIC ENERGY DEFENSE ACTIVITIES; EXPERIMENTAL DEVELOPMENT"
+            },
+            "Description": "MK21-2 MISSION MA TO",
+            "generated_internal_id": "CONT_AWD_FA881822F0014_9700_FA881822D0001_9700",
+            "recipient_id": "72067fac-0ca1-c385-07a1-3db3b8f3411f-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 350357449,
+            "Award ID": "W91CRB22FF001",
+            "Recipient Name": "NAVARRO RESEARCH AND ENGINEERING, INC.",
+            "Recipient UEI": "CQJFK8JL6MM7",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "TN",
+                "state_name": "Tennessee",
+                "city_name": "OAK RIDGE",
+                "county_code": "001",
+                "county_name": "ANDERSON",
+                "address_line1": "669 EMORY VALLEY RD",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "03",
+                "zip4": "7758",
+                "zip5": "37830",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2021-11-30",
+            "Start Date": "2021-12-01",
+            "End Date": "2022-11-30",
+            "Award Amount": 6112042.83,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Army",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "562910",
+                "description": "REMEDIATION SERVICES"
+            },
+            "PSC": {
+                "code": "F108",
+                "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+            },
+            "Description": "OPERATIONS AND MAINTENANCE LABOR FOR THE ROCKY MOUNTAIN ARSENAL ENVIRONMENTAL REMEDIATION OMC CONTRACT",
+            "generated_internal_id": "CONT_AWD_W91CRB22FF001_9700_W9125F12D0001_9700",
+            "recipient_id": "31a48083-38b6-288f-93a4-acb371f700ab-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 298616176,
+            "Award ID": "FA881823F0014",
+            "Recipient Name": "ASRC FEDERAL SYSTEM SOLUTIONS LLC",
+            "Recipient UEI": "FD7JDCJ4AMF9",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "MD",
+                "state_name": "Maryland",
+                "city_name": "BELTSVILLE",
+                "county_code": "033",
+                "county_name": "PRINCE GEORGE'S",
+                "address_line1": "7000 MUIRKIRK MEADOWS DR",
+                "address_line2": "STE 100",
+                "address_line3": null,
+                "congressional_code": "04",
+                "zip4": "6351",
+                "zip5": "20705",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2023-02-10",
+            "Start Date": "2023-02-10",
+            "End Date": "2026-08-30",
+            "Award Amount": 6057174.0,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Air Force",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AC23",
+                "description": "NATIONAL DEFENSE R&D SERVICES; ATOMIC ENERGY DEFENSE ACTIVITIES; EXPERIMENTAL DEVELOPMENT"
+            },
+            "Description": "GREEN WAVE MA TASK ORDER",
+            "generated_internal_id": "CONT_AWD_FA881823F0014_9700_FA881822D0001_9700",
+            "recipient_id": "72067fac-0ca1-c385-07a1-3db3b8f3411f-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 350358880,
+            "Award ID": "W91CRB25F0040",
+            "Recipient Name": "KESTREL FIELD LABS LLC",
+            "Recipient UEI": "KESTREL00001",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "TN",
+                "state_name": "Tennessee",
+                "city_name": "OAK RIDGE",
+                "county_code": "001",
+                "county_name": "ANDERSON",
+                "address_line1": "1020 COMMERCE PARK DR",
+                "address_line2": "STE 4",
+                "address_line3": null,
+                "congressional_code": "03",
+                "zip4": "8099",
+                "zip5": "37830",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2022-06-01",
+            "Start Date": "2022-06-01",
+            "End Date": "2027-05-31",
+            "Award Amount": 820000.0,
+            "Awarding Agency": "National Aeronautics and Space Administration",
+            "Awarding Sub Agency": "National Aeronautics and Space Administration",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "562910",
+                "description": "REMEDIATION SERVICES"
+            },
+            "PSC": {
+                "code": "F108",
+                "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+            },
+            "Description": "ROCKY MOUNTAIN ARSENAL ENVIRONMENTAL REMEDIATION SERVICES - TASK ORDER 0008 BASELINE OPERATIONS AND MAINTENANCE",
+            "generated_internal_id": "CONT_AWD_KESTREL_8000_-NONE-_-NONE-",
+            "recipient_id": "00000000-0000-0000-0000-00000000kest-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 350357586,
+            "Award ID": "W91CRB23F0030",
+            "Recipient Name": "NAVARRO RESEARCH AND ENGINEERING, INC.",
+            "Recipient UEI": "CQJFK8JL6MM7",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "TN",
+                "state_name": "Tennessee",
+                "city_name": "OAK RIDGE",
+                "county_code": "001",
+                "county_name": "ANDERSON",
+                "address_line1": "1020 COMMERCE PARK DR STE 4",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "03",
+                "zip4": "8026",
+                "zip5": "37830",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2022-11-30",
+            "Start Date": "2022-12-01",
+            "End Date": "2024-03-31",
+            "Award Amount": 5403731.78,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Army",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "562910",
+                "description": "REMEDIATION SERVICES"
+            },
+            "PSC": {
+                "code": "F108",
+                "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+            },
+            "Description": "ENVIRONMENTAL REMEDIATION SUPPORT TO THE ROCKY MOUNTAIN ARSENAL",
+            "generated_internal_id": "CONT_AWD_W91CRB23F0030_9700_W91CRB23D0006_9700",
+            "recipient_id": "31a48083-38b6-288f-93a4-acb371f700ab-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 350358345,
+            "Award ID": "W91CRB24F0191",
+            "Recipient Name": "TIDEWATER KOA JV LLC",
+            "Recipient UEI": "TIDEJV000001",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "TN",
+                "state_name": "Tennessee",
+                "city_name": "OAK RIDGE",
+                "county_code": "001",
+                "county_name": "ANDERSON",
+                "address_line1": "1020 COMMERCE PARK DR",
+                "address_line2": "STE 4",
+                "address_line3": null,
+                "congressional_code": "03",
+                "zip4": "8099",
+                "zip5": "37830",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2024-04-19",
+            "Start Date": "2024-04-19",
+            "End Date": "2025-04-30",
+            "Award Amount": 5394240.0,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Army",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "562910",
+                "description": "REMEDIATION SERVICES"
+            },
+            "PSC": {
+                "code": "F108",
+                "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+            },
+            "Description": "NRA-CONSOLIDATION OF THE ARMY ADMIN AREA",
+            "generated_internal_id": "CONT_AWD_TIDEJV_9700_-NONE-_-NONE-",
+            "recipient_id": "00000000-0000-0000-0000-0000000tide-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 298616124,
+            "Award ID": "FA881822F0005",
+            "Recipient Name": "Akita Innovations, L.L.C.",
+            "Recipient UEI": "UXNVMEZDFNF7",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "MD",
+                "state_name": "Maryland",
+                "city_name": "BELTSVILLE",
+                "county_code": "033",
+                "county_name": "PRINCE GEORGE'S",
+                "address_line1": "7000 MUIRKIRK MEADOWS DR",
+                "address_line2": "STE 100",
+                "address_line3": null,
+                "congressional_code": "04",
+                "zip4": "6351",
+                "zip5": "20705",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2022-01-24",
+            "Start Date": "2022-02-01",
+            "End Date": "2027-01-31",
+            "Award Amount": 5308165.0,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Air Force",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AC23",
+                "description": "NATIONAL DEFENSE R&D SERVICES; ATOMIC ENERGY DEFENSE ACTIVITIES; EXPERIMENTAL DEVELOPMENT"
+            },
+            "Description": "RSLP MA TASK ORDER 3",
+            "generated_internal_id": "CONT_AWD_AKITA_9700_-NONE-_-NONE-",
+            "recipient_id": "00000000-0000-0000-0000-00000000akit-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        },
+        {
+            "internal_id": 350358211,
+            "Award ID": "W91CRB24F0033",
+            "Recipient Name": "BUSY BEE SYSTEMS INC",
+            "Recipient UEI": "BUSYBEE00001",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "TN",
+                "state_name": "Tennessee",
+                "city_name": "OAK RIDGE",
+                "county_code": "001",
+                "county_name": "ANDERSON",
+                "address_line1": "1020 COMMERCE PARK DR",
+                "address_line2": "STE 4",
+                "address_line3": null,
+                "congressional_code": "03",
+                "zip4": "8099",
+                "zip5": "37830",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2023-11-30",
+            "Start Date": "2023-12-01",
+            "End Date": "2024-06-30",
+            "Award Amount": 5155794.09,
+            "Awarding Agency": "Department of Defense",
+            "Awarding Sub Agency": "Department of the Army",
+            "Contract Award Type": "DELIVERY ORDER",
+            "NAICS": {
+                "code": "562910",
+                "description": "REMEDIATION SERVICES"
+            },
+            "PSC": {
+                "code": "F108",
+                "description": "ENVIRONMENTAL SYSTEMS PROTECTION- ENVIRONMENTAL REMEDIATION"
+            },
+            "Description": "BASE O&M DIRECT LABOR CY1",
+            "generated_internal_id": "CONT_AWD_BUSY_9700_-NONE-_-NONE-",
+            "recipient_id": "00000000-0000-0000-0000-0000000busy-C",
+            "awarding_agency_id": 1173,
+            "agency_slug": "department-of-defense"
+        }
+    ],
+    "page_metadata": {
+        "page": 1,
+        "hasNext": false
+    },
+    "messages": [
+        "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+    ]
+}

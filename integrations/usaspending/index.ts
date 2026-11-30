@@ -7,6 +7,7 @@ import { PRICING, countContracts, pace, dayBefore, isoDay, newAwards, type Award
 import { readDigestInput, writeDigest } from "./digest.ts";
 import { phaseOf, score, weightsFrom, type Facts } from "./score.ts";
 import { cleanName, keyOf, mapLimit, seed, type Seen } from "./recipients.ts";
+import { HELD_EVENT, pullHeld } from "./held.ts";
 
 export { cleanName, keyOf } from "./recipients.ts";
 
@@ -49,7 +50,16 @@ export function groupByRecipient(awards: Award[]): Group[] {
 
 const list = (v: unknown, fallback: string[]) => (Array.isArray(v) ? (v as string[]) : fallback);
 
+/** Both lenses: new cost-type awards, then held money when `held_money` is set and not disabled. */
 export async function pull(ctx: PullContext): Promise<Signal[]> {
+  const fresh = await pullNew(ctx);
+  const h = ctx.settings.held_money as Record<string, unknown> | undefined;
+  if (!h || h.enabled === false) return fresh;
+  return [...fresh, ...(await pullHeld(ctx))];
+}
+
+/** The new-award lens: first cost-type, Phase II and T&M awards signed in the lookback window. */
+export async function pullNew(ctx: PullContext): Promise<Signal[]> {
   const s = ctx.settings;
   const lookbackDays = Number(s.lookback_days ?? 120);
   const codes = list(s.pricing_codes, Object.keys(PRICING)).filter((c) => PRICING[c]);
@@ -154,15 +164,16 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
 
 const DIGESTED = () => resolve(DATA_DIR, "state", "usaspending-digested.json");
 
-/** The top `n` scored leads from recent pulls that no digest has used yet. */
+/** The top `n` scored leads from recent pulls that no digest has used yet. `lens: "held"` reads the held-money lens. */
 export async function top(input: Record<string, unknown>, _settings: Settings): Promise<unknown> {
   const n = Number(input.n ?? 15);
+  const event = input.lens === "held" || input.lens === "held-money" ? HELD_EVENT : EVENT;
   const days = Number(input.days ?? 14);
   const cutoff = Date.now() - days * 86_400_000;
   const used = readJson<Record<string, string>>(DIGESTED(), {});
   const best = new Map<string, Signal>();
   for (const sig of readJsonl<Signal>(resolve(DATA_DIR, "signals.jsonl"))) {
-    if (sig.event !== EVENT || Date.parse(sig.receivedAt) < cutoff) continue;
+    if (sig.event !== event || Date.parse(sig.receivedAt) < cutoff) continue;
     const key = keyOf(sig.payload.uei as string | undefined, String(sig.payload.name ?? ""));
     if (used[key]) continue;
     best.set(key, sig);
