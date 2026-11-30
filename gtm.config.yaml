@@ -39,6 +39,8 @@ settings:
     min_award: 150000        # skip awards below this (mostly small T&M orders)
     max_window_awards: 6     # more new awards than this in the window reads as an established firm
     min_score: 0
+    # Names never surfaced: schools, and joint ventures (their members keep the books).
+    exclude_names: "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS|\\bJV\\d*\\b|JOINT VENTURE"
     concurrency: 2
     min_interval_ms: 2000    # at least this long between API calls. Faster than about 30 a minute and the API drops us for a few minutes
     weights:

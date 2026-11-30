@@ -106,7 +106,7 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
   const minScore = Number(s.min_score ?? 0);
   const concurrency = Number(s.concurrency ?? 2);
   pace(Number(s.min_interval_ms ?? 2000));
-  const exclude = new RegExp(String(s.exclude_names ?? "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS"), "i");
+  const exclude = new RegExp(String(s.exclude_names ?? "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS|\\bJV\\d*\\b|JOINT VENTURE"), "i");
   const weights = weightsFrom(s.weights);
   const now = new Date();
   const end = isoDay(now);

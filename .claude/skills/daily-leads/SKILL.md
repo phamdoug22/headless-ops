@@ -48,7 +48,7 @@ Never invent a person, a title, a headcount or a fact. A short, true row beats a
 
 ## 4. Judge fit and drop
 
-Drop the lead (list it under `dropped` with one clause why) when research shows a disqualifier from the card: a large firm, a CFO, controller or contracts staff, a university or nonprofit, a big govcon CPA named as their accountant, or only fixed-price work. Also drop a firm that is plainly not the recipient (a parent company, a different firm with the same name).
+Drop the lead (list it under `dropped` with one clause why) when research shows a disqualifier from the card: a large firm, a CFO, controller or contracts staff, a university or nonprofit, a big govcon CPA named as their accountant, or only fixed-price work. Also drop a joint venture (its members keep the books), a subsidiary of a larger family of companies (for example an Alaska Native or tribal holding company with a shared back office), and a firm that is plainly not the recipient (a parent company, a different firm with the same name).
 
 Keep the rest until you have `top` rows. Grade each kept row:
 
