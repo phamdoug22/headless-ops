@@ -54,6 +54,7 @@ export async function pullHeld(ctx: PullContext, now = new Date()): Promise<Sign
   const minStartAgeDays = Number(h.min_start_age_days ?? 730);
   const maxPages = Number(h.max_pages ?? 100);
   const minAward = Number(h.min_award ?? 250_000);
+  const maxAward = Number(h.max_award ?? 20_000_000);
   const maxLookups = Number(h.max_lookups ?? 120);
   const maxWindowAwards = Number(h.max_window_awards ?? 27);
   const minScore = Number(h.min_score ?? 0);
@@ -80,8 +81,11 @@ export async function pullHeld(ctx: PullContext, now = new Date()): Promise<Sign
   const fresh = groupHeld(old, now).filter((g) => !seen[g.key] && !seenNames[cleanName(g.best.name)]);
   for (const g of fresh.filter((g) => exclude.test(g.best.name))) mark(g, "excluded name");
   for (const g of fresh.filter((g) => g.awards.length > maxWindowAwards)) mark(g, `${g.awards.length} cost-plus awards in the window`);
+  // Firms with an award over max_award are left out before any lookup, so the checks go to smaller firms.
+  // Not marked seen: the new-award lens may still judge them on its own terms.
+  const tooBig = (g: HeldGroup) => g.awards.some((a) => a.amount > maxAward);
   const candidates = fresh
-    .filter((g) => !exclude.test(g.best.name) && g.awards.length <= maxWindowAwards)
+    .filter((g) => !exclude.test(g.best.name) && g.awards.length <= maxWindowAwards && !tooBig(g))
     .sort((a, b) => Number(isEnded(b.best.endDate, now)) - Number(isEnded(a.best.endDate, now)) || b.best.amount - a.best.amount)
     .slice(0, maxLookups);
 
@@ -159,6 +163,7 @@ export async function pullHeld(ctx: PullContext, now = new Date()): Promise<Sign
     awards: awards.length,
     old_enough: old.length,
     recipients: fresh.length,
+    over_max_award: fresh.filter(tooBig).length,
     looked_up: candidates.length,
     subsidiaries: parentsDropped,
     emitted: signals.length,

@@ -38,7 +38,7 @@ export interface HeldWeights {
   start_age_years: MinTier[];
   prior_contracts: Tier[];
   too_many_contracts: number;
-  /** Award amount, a stand-in for the fee base. Highest matching tier wins. */
+  /** Award amount, a stand-in for the fee base. Highest matching tier wins. Tops out at $2M: bigger awards mean bigger firms, not better leads. */
   fee_base: MinTier[];
   target_agency: number;
   target_agencies: string[];
@@ -61,7 +61,7 @@ export const DEFAULT_HELD_WEIGHTS: HeldWeights = {
   ],
   too_many_contracts: -50,
   fee_base: [
-    { min: 5_000_000, points: 20 },
+    { min: 2_000_000, points: 20 },
     { min: 1_000_000, points: 15 },
     { min: 500_000, points: 10 },
     { min: 250_000, points: 5 },

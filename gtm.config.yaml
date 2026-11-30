@@ -71,6 +71,7 @@ settings:
       signed_from: "2021-01-01"
       min_start_age_days: 730    # ended, or started at least 2 years ago
       min_award: 250000          # a fee base worth chasing
+      max_award: 20000000        # a firm with any award over this is left out before lookups: likely has its own back office
       max_pages: 100             # per code, 100 awards a page, biggest first. U is about 80 pages
       max_lookups: 120           # recipients checked per run, ended and biggest first; the rest wait for the next run
       max_window_awards: 27      # more fee-bearing awards than this reads as an established firm
@@ -89,8 +90,8 @@ settings:
           - { max: 10, points: 10 }
           - { max: 27, points: 0 }
         too_many_contracts: -50  # past the last tier: dropped
-        fee_base:
-          - { min: 5000000, points: 20 }
+        fee_base:                # tops out at $2M so a $2M to $10M award scores the same as anything bigger
+          - { min: 2000000, points: 20 }
           - { min: 1000000, points: 15 }
           - { min: 500000, points: 10 }
           - { min: 250000, points: 5 }

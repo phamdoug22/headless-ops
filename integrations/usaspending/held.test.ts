@@ -101,6 +101,18 @@ describe("held-money pull", () => {
     expect(await pullHeld({ settings, state }, NOW)).toEqual([]);
   });
 
+  it("leaves out firms with any award over max_award before any lookup, without marking them seen", async () => {
+    const calls: Array<{ url: string; body?: Record<string, any> }> = [];
+    mockApi(calls);
+    const state: Record<string, unknown> = {};
+    // Navarro's biggest award is $6.1M, Kestrel's $820k.
+    const signals = await pullHeld({ settings: { ...settings, held_money: { ...settings.held_money, max_award: 6_000_000 } }, state }, NOW);
+    expect(signals.map((s) => s.payload.uei)).toEqual(["KESTREL00001"]);
+    expect(calls.some((c) => c.body?.filters?.recipient_search_text?.[0] === "CQJFK8JL6MM7")).toBe(false);
+    expect((state.seen as Record<string, unknown>).CQJFK8JL6MM7).toBeUndefined();
+    expect(state.lastHeldRun).toMatchObject({ over_max_award: 2 });
+  });
+
   it("skips recipients the new-award lens already surfaced", async () => {
     mockApi();
     const state: Record<string, unknown> = { seen: { CQJFK8JL6MM7: { name: "NAVARRO", at: "x", why: "scored 60" } }, seenNames: {} };
@@ -151,6 +163,13 @@ describe("held-money score", () => {
     expect(ended).toBeGreaterThan(running);
     expect(scoreHeld({ ...base, startDate: "2021-02-01" }, NOW).score).toBeGreaterThan(scoreHeld({ ...base, startDate: "2024-06-01" }, NOW).score);
     expect(scoreHeld({ ...base, amount: 6_000_000 }, NOW).score).toBeGreaterThan(scoreHeld({ ...base, amount: 300_000 }, NOW).score);
+  });
+
+  it("caps size points at $2M, so a $2M to $10M award scores like a bigger one", () => {
+    const at = (amount: number) => scoreHeld({ ...base, amount }, NOW).score;
+    expect(at(2_000_000)).toBe(at(10_000_000));
+    expect(at(10_000_000)).toBe(at(19_000_000));
+    expect(at(2_000_000)).toBeGreaterThan(at(1_500_000));
   });
 
   it("drops a firm with more than 27 contracts", () => {
