@@ -91,6 +91,16 @@ describe("usaspending", () => {
 });
 
 describe("usaspending digest", () => {
+  it("quotes every CSV cell and defuses formula starts", async () => {
+    const { csvCell, toCsv } = await import("./digest.ts");
+    expect(csvCell("Example Labs")).toBe('"Example Labs"');
+    expect(csvCell('say "hi"')).toBe('"say ""hi"""');
+    for (const bad of ["=HYPERLINK(\"x\")", "+1", "-2", "@SUM(A1)", "\tx", "\rx"]) expect(csvCell(bad).startsWith(`"'`)).toBe(true);
+    expect(csvCell('=1+"2"')).toBe(`"'=1+""2"""`);
+    const line = toCsv([{ Company: "=cmd|' /C calc'!A0" }]).split("\n")[1]!;
+    expect(line.split(",")[1]).toBe(`"'=cmd|' /C calc'!A0"`);
+  });
+
   it("writes md, csv and json with the hand-built list's columns and marks the leads digested", async () => {
     const { writeDigestAction } = await import("./index.ts");
     const { COLUMNS } = await import("./digest.ts");
@@ -100,7 +110,7 @@ describe("usaspending digest", () => {
       dropped: [{ company: "Big Example Corp", uei: "DROPPED00001", why: "CFO on team page" }],
     })) as { md: string; csv: string };
     const csv = readFileSync(out.csv, "utf8").split("\n");
-    expect(csv[0]!.startsWith("Fit,Company,Website,HQ,Employees,Decision maker")).toBe(true);
+    expect(csv[0]!.startsWith('"Fit","Company","Website","HQ","Employees","Decision maker"')).toBe(true);
     expect(csv[0]!.split(",")).toHaveLength(COLUMNS.length);
     expect(csv[1]).toContain('"Example Labs, Inc"');
     const md = readFileSync(out.md, "utf8");

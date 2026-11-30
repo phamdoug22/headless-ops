@@ -56,15 +56,15 @@ const FIELDS = [
 
 const HEADERS = { "content-type": "application/json", "user-agent": "headless-ops/0.1 (usaspending pull)" };
 
-/** POST with a few retries; the API returns 5xx under load now and then. */
-export async function post<T>(path: string, body: unknown, tries = 3): Promise<T> {
+/** POST with a few retries; the API drops connections and returns 5xx under load now and then. */
+export async function post<T>(path: string, body: unknown, tries = 4): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await fetchJson<T>(`${API}${path}`, { method: "POST", headers: HEADERS, body: JSON.stringify(body) });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (i >= tries || !/-> (5\d\d|429)/.test(msg)) throw err;
-      await new Promise((r) => setTimeout(r, 1000 * i));
+      if (i >= tries || !/-> (5\d\d|429)|fetch failed|ECONNRESET|ETIMEDOUT|socket/i.test(msg)) throw err;
+      await new Promise((r) => setTimeout(r, 1500 * i));
     }
   }
 }

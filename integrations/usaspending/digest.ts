@@ -44,8 +44,10 @@ export interface Dropped {
   why: string;
 }
 
-function csvCell(v: string): string {
-  return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+/** Every cell quoted. A leading =, +, -, @, tab or CR gets a ' so Sheets reads text, not a formula. */
+export function csvCell(v: string): string {
+  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  return `"${safe.replace(/"/g, '""')}"`;
 }
 
 function mdCell(v: string): string {
@@ -53,7 +55,7 @@ function mdCell(v: string): string {
 }
 
 export function toCsv(rows: Row[]): string {
-  return [COLUMNS.join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c] ?? "")).join(","))].join("\n") + "\n";
+  return [COLUMNS.map(csvCell).join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c] ?? "")).join(","))].join("\n") + "\n";
 }
 
 /** One short card per lead (easy to read), then the full table with every column. */
