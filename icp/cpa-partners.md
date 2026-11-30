@@ -1,0 +1,54 @@
++++
+# Machine-read config. Keep the `key = value` shape.
+name     = "Small govcon CPA firms and ex-DCAA consultants"
+priority = 3
+status   = "experiment"
+source   = "manual"        # no automated source yet. Research by hand or with a research skill.
+
+[fit]
+headcount  = [1, 25]
+industries = ["accounting", "government contracts consulting"]
+regions    = ["united states"]
+titles     = ["Partner", "Managing Partner", "Owner", "Principal", "Founder", "Consultant"]
+reject_titles = ["intern", "student", "staff accountant"]
+
+[sender]
+name  = "Douglas Pham"
+email = "douglas@tentrus.com"
++++
+
+# Small govcon CPA firms and ex-DCAA consultants
+
+Partners, not buyers. A small CPA firm or a solo ex-DCAA auditor who turns away incurred cost work in spring because they run out of hours.
+
+## Who they are
+
+1 to 25 people. They know DCAA well and have small contractor clients. ICE season stacks up before June 30. They would use us as prep capacity: we build the workbook and Schedule H, they review and keep the client.
+
+## Pitch
+
+Plain words. Use the site's lines on what we do, then the partner angle.
+
+- "We work out your overhead rates and file your incurred cost submission." For a partner: we prepare the ICE workbook and schedules, you review.
+- Fixed price per filing, "quoted in writing before we start." "If DCAA finds it inadequate, we fix it free."
+- We don't audit or give opinions. That stays with you.
+- No passwords, encrypted files, NDA on request.
+
+This card is an experiment. Talk to a few before any outreach at scale.
+
+## Proof
+
+Empty on purpose. Tentrus has no customers yet. A draft must never claim a customer, a count of filings, a result, a number or a quote. Add a line here only when a real partner agrees to it in writing.
+
+## Signals
+
+- A small firm site that lists incurred cost, DCAA compliance or indirect rates as a service
+- A solo consultant whose bio says former DCAA auditor
+- LinkedIn posts about ICE season backlog (read by hand; never scrape LinkedIn)
+- Speaking at a local NCMA or APTAC event
+
+## Disqualifiers
+
+- Large or national govcon CPA firms (they are competitors, not partners)
+- Firms that sell ICE prep software
+- Anyone who wants us to sign as preparer of record under their CPA license
