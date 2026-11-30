@@ -72,7 +72,7 @@ Schedules use the box's local time. Day-of-month and day-of-week must both match
 | signal | `rb2b` | an identified website visitor |
 | pull | `github-stargazers` | new stargazers of your repos, daily |
 | pull | `hn-reddit-keywords` | daily keyword scan of HN and Reddit, digest to Slack |
-| pull | `usaspending` | new cost-type and T&M awards to small businesses, scored, deduped by UEI. No key |
+| pull | `usaspending` | new cost-type and T&M awards to small businesses, plus older cost-plus work whose fee can be held, scored, deduped by UEI. No key |
 | tool | `exa` | web search inside skills |
 | tool | `apollo` | company and person enrichment |
 | write | `attio` | upsert company and person, add a note |
@@ -88,7 +88,7 @@ Each folder has a manifest, the code, a recorded fixture and a test. See `integr
 | `pre-demo-brief` | booking | brief to Slack before the call |
 | `draft-first-email` | manual or signal | one email draft, stored at `/drafts` for review |
 | `daily-digest` | schedule or keyword pull | one Slack message |
-| `daily-leads` | weekday schedule after the usaspending pull | researched leads in `data/digests/<date>.md`, `.csv` and `.json` |
+| `daily-leads` | weekday schedule after the usaspending pull | researched leads in `data/digests/<date>.md`, `.csv`, `-held-money.csv` and `.json` |
 | `setup` | you, in Claude Code | walks you through setup |
 | `new-integration` | you, in Claude Code | scaffolds an integration |
 

@@ -1,9 +1,9 @@
 {
   "name": "usaspending",
   "kind": "pull",
-  "description": "New cost-type and T&M contract awards to small businesses from USAspending.gov, scored for ICE fit. One signal per new recipient. No key.",
+  "description": "Cost-type and T&M contract awards to small businesses from USAspending.gov, scored for ICE fit: new awards, plus older fee-bearing cost-plus work whose fee can be held (held money). One signal per new recipient. No key.",
   "env": [],
-  "events": ["usaspending.award.new"],
+  "events": ["usaspending.award.new", "usaspending.award.held"],
   "skills": ["daily-leads"],
   "schedule": "0 7 * * 1-5",
   "defaults": {
