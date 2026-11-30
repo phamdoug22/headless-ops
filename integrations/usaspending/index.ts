@@ -198,13 +198,15 @@ export async function markDigested(input: Record<string, unknown>): Promise<unkn
   return { marked: ueis.length, total: Object.keys(used).length };
 }
 
-/** Write the day's digest (md, csv, json) and mark every lead in it, kept or dropped, as digested. */
+/** Write the day's digest (md, csv, json, plus the held-money csv) and mark every lead in it, kept or dropped, as digested. */
 export async function writeDigestAction(input: Record<string, unknown>): Promise<unknown> {
-  const { date, rows, dropped } = readDigestInput(input);
-  const paths = writeDigest(date, rows, dropped);
-  const ueis = [...rows.map((r) => r.UEI), ...dropped.map((d) => d.uei)].filter((u): u is string => !!u);
+  const { date, rows, dropped, held } = readDigestInput(input);
+  const paths = writeDigest(date, rows, dropped, held);
+  const all = [...rows, ...(held?.rows ?? [])];
+  const gone = [...dropped, ...(held?.dropped ?? [])];
+  const ueis = [...all.map((r) => r.UEI), ...gone.map((d) => d.uei)].filter((u): u is string => !!u);
   await markDigested({ ueis, digest: paths.md });
-  return { ...paths, rows: rows.length, dropped: dropped.length };
+  return { ...paths, rows: rows.length, dropped: dropped.length, ...(held ? { held: held.rows.length, heldDropped: held.dropped.length } : {}) };
 }
 
 const integration: Integration = { pull, actions: { top, "mark-digested": markDigested, "write-digest": writeDigestAction } };

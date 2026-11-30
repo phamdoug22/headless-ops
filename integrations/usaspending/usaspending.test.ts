@@ -120,4 +120,38 @@ describe("usaspending digest", () => {
     const used = JSON.parse(readFileSync(resolve(DATA_DIR, "state", "usaspending-digested.json"), "utf8"));
     expect(Object.keys(used)).toEqual(["EXAMPLE12345", "DROPPED00001"]);
   });
+
+  it("adds a held-money section and its own CSV, formula-safe, and marks those leads too", async () => {
+    const { writeDigestAction } = await import("./index.ts");
+    const { COLUMNS } = await import("./digest.ts");
+    const out = (await writeDigestAction({
+      date: "2026-11-30",
+      rows: [{ Fit: "A", Company: "Example Labs", UEI: "EXAMPLE12345" }],
+      dropped: [],
+      held: {
+        rows: [{ Fit: "B", Company: "=Held Example LLC", UEI: "HELD00000001", Score: "80", "Hook for outreach": "Navy cost-plus contract ended March 2025. Fee may be held until closeout." }],
+        dropped: [{ company: "Family Sub LLC", uei: "HELDDROP0001", why: "Alaska Native holding company subsidiary" }],
+      },
+    })) as { md: string; csv: string; json: string; heldCsv: string; held: number };
+    expect(out.heldCsv).toMatch(/2026-11-30-held-money\.csv$/);
+    const csv = readFileSync(out.heldCsv, "utf8").split("\n");
+    expect(csv[0]!.split(",")).toHaveLength(COLUMNS.length);
+    expect(csv[1]).toContain(`"'=Held Example LLC"`);
+    expect(readFileSync(out.csv, "utf8")).not.toContain("Held Example");
+    const md = readFileSync(out.md, "utf8");
+    expect(md.indexOf("# Held money")).toBeGreaterThan(md.indexOf("## 1. Example Labs"));
+    expect(md).toContain("### 1. =Held Example LLC (Fit B, score 80)");
+    expect(md).toContain("- Hook for outreach: Navy cost-plus contract ended March 2025. Fee may be held until closeout.");
+    expect(md).toContain("Family Sub LLC (HELDDROP0001): Alaska Native holding company subsidiary");
+    expect(JSON.parse(readFileSync(out.json, "utf8")).held.rows).toHaveLength(1);
+    const used = JSON.parse(readFileSync(resolve(DATA_DIR, "state", "usaspending-digested.json"), "utf8"));
+    expect(Object.keys(used)).toEqual(["EXAMPLE12345", "HELD00000001", "HELDDROP0001"]);
+  });
+
+  it("leaves the held-money CSV out when no held leads were passed", async () => {
+    const { writeDigestAction } = await import("./index.ts");
+    const out = (await writeDigestAction({ date: "2026-11-30", rows: [], dropped: [] })) as Record<string, unknown>;
+    expect(out.heldCsv).toBeUndefined();
+    expect(readFileSync(String(out.md), "utf8")).not.toContain("Held money");
+  });
 });
