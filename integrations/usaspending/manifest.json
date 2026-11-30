@@ -14,7 +14,8 @@
       "max_lookups": 300,
       "max_window_awards": 6,
       "min_score": 0,
-      "concurrency": 4
+      "concurrency": 2,
+      "min_interval_ms": 400
     }
   }
 }

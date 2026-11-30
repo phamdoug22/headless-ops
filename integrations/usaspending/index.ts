@@ -4,7 +4,7 @@ import { DATA_DIR } from "../../src/env.ts";
 import { readJson, readJsonl, writeJson } from "../../src/persist.ts";
 import { makeSignal } from "../../src/signals.ts";
 import type { Integration, PullContext, Settings, Signal } from "../../src/types.ts";
-import { PRICING, countContracts, dayBefore, isoDay, newAwards, type Award } from "./api.ts";
+import { PRICING, countContracts, pace, dayBefore, isoDay, newAwards, type Award } from "./api.ts";
 import { readDigestInput, writeDigest } from "./digest.ts";
 import { phaseOf, score, weightsFrom, type Facts } from "./score.ts";
 
@@ -103,7 +103,8 @@ export async function pull(ctx: PullContext): Promise<Signal[]> {
   const maxLookups = Number(s.max_lookups ?? 300);
   const maxWindowAwards = Number(s.max_window_awards ?? 6);
   const minScore = Number(s.min_score ?? 0);
-  const concurrency = Number(s.concurrency ?? 4);
+  const concurrency = Number(s.concurrency ?? 2);
+  pace(Number(s.min_interval_ms ?? 400));
   const exclude = new RegExp(String(s.exclude_names ?? "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS"), "i");
   const weights = weightsFrom(s.weights);
   const now = new Date();

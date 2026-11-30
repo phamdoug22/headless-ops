@@ -43,7 +43,7 @@ describe("usaspending", () => {
     const calls: Array<Record<string, unknown>> = [];
     mockApi(calls);
     const state: Record<string, unknown> = {};
-    const signals = await pull({ settings: { pricing_codes: ["U", "Y"] }, state });
+    const signals = await pull({ settings: { pricing_codes: ["U", "Y"], min_interval_ms: 0 }, state });
     expect(signals.map((s) => s.payload.name)).toEqual(expect.arrayContaining(["PENDAR TECHNOLOGIES LLC", "A1 LANGUAGE PROFESSIONALS LLC"]));
     expect(signals).toHaveLength(5);
     const pendar = signals.find((s) => s.payload.uei === "EVJWXL9HAYN5")!;
@@ -62,11 +62,11 @@ describe("usaspending", () => {
   it("never resurfaces a recipient it has seen, and seeds the hand-built list", async () => {
     mockApi();
     const state: Record<string, unknown> = {};
-    await pull({ settings: { pricing_codes: ["U", "Y"] }, state });
+    await pull({ settings: { pricing_codes: ["U", "Y"], min_interval_ms: 0 }, state });
     const seen = state.seen as Record<string, unknown>;
     expect(seen.UXNVMEZDFNF7).toMatchObject({ why: "hand-built list" });
     expect(Object.keys(seen)).toHaveLength(33 + 5);
-    expect(await pull({ settings: { pricing_codes: ["U", "Y"] }, state })).toEqual([]);
+    expect(await pull({ settings: { pricing_codes: ["U", "Y"], min_interval_ms: 0 }, state })).toEqual([]);
   });
 
   it("skips a seeded recipient even when the UEI is missing but the name matches", async () => {
@@ -77,7 +77,7 @@ describe("usaspending", () => {
 
   it("top returns the best undigested leads and mark-digested hides them", async () => {
     mockApi();
-    const signals = await pull({ settings: { pricing_codes: ["U", "Y"] }, state: {} });
+    const signals = await pull({ settings: { pricing_codes: ["U", "Y"], min_interval_ms: 0 }, state: {} });
     for (const s of signals) appendJsonl(resolve(DATA_DIR, "signals.jsonl"), s);
     const first = (await top({ n: 2 }, {})) as Array<Record<string, unknown>>;
     expect(first).toHaveLength(2);

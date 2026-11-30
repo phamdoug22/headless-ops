@@ -56,15 +56,31 @@ const FIELDS = [
 
 const HEADERS = { "content-type": "application/json", "user-agent": "headless-ops/0.1 (usaspending pull)" };
 
+let gapMs = 0;
+let nextAt = 0;
+
+/** Space requests at least `ms` apart across the whole pull. The API drops clients that burst. */
+export function pace(ms: number): void {
+  gapMs = ms;
+}
+
+async function waitTurn(): Promise<void> {
+  const now = Date.now();
+  const at = Math.max(now, nextAt);
+  nextAt = at + gapMs;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
 /** POST with a few retries; the API drops connections and returns 5xx under load now and then. */
 export async function post<T>(path: string, body: unknown, tries = 4): Promise<T> {
   for (let i = 1; ; i++) {
+    await waitTurn();
     try {
       return await fetchJson<T>(`${API}${path}`, { method: "POST", headers: HEADERS, body: JSON.stringify(body) });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       if (i >= tries || !/-> (5\d\d|429)|fetch failed|ECONNRESET|ETIMEDOUT|socket/i.test(msg)) throw err;
-      await new Promise((r) => setTimeout(r, 1500 * i));
+      await new Promise((r) => setTimeout(r, 5000 * i));
     }
   }
 }
