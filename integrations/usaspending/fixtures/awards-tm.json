@@ -1,0 +1,138 @@
+{
+    "spending_level": "awards",
+    "limit": 3,
+    "results": [
+        {
+            "internal_id": 367385361,
+            "Award ID": "15JPSS27P00000129",
+            "Recipient Name": "A1 LANGUAGE PROFESSIONALS LLC",
+            "Recipient UEI": "GENLGMXSKMB4",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "CT",
+                "state_name": "Connecticut",
+                "city_name": "NEW BRITAIN",
+                "county_code": "110",
+                "county_name": "CAPITOL",
+                "address_line1": "140 CLINIC DR",
+                "address_line2": "UNIT 202",
+                "address_line3": null,
+                "congressional_code": "05",
+                "zip4": "4053",
+                "zip5": "06051",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-11-27",
+            "Start Date": "2026-11-27",
+            "Award Amount": 60374.0,
+            "Awarding Agency": "Department of Justice",
+            "Awarding Sub Agency": "Offices, Boards and Divisions",
+            "Contract Award Type": "PURCHASE ORDER",
+            "NAICS": {
+                "code": "541199",
+                "description": "ALL OTHER LEGAL SERVICES"
+            },
+            "PSC": {
+                "code": "R424",
+                "description": "SUPPORT- PROFESSIONAL: EXPERT WITNESS"
+            },
+            "Description": "EXPERT WITNESS SERVICES / FY27ECU031",
+            "generated_internal_id": "CONT_AWD_15JPSS27P00000129_1501_-NONE-_-NONE-",
+            "awarding_agency_id": 252,
+            "agency_slug": "department-of-justice"
+        },
+        {
+            "internal_id": 367385360,
+            "Award ID": "15JPSS27P00000128",
+            "Recipient Name": "A1 LANGUAGE PROFESSIONALS LLC",
+            "Recipient UEI": "GENLGMXSKMB4",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "CT",
+                "state_name": "Connecticut",
+                "city_name": "NEW BRITAIN",
+                "county_code": "110",
+                "county_name": "CAPITOL",
+                "address_line1": "140 CLINIC DR",
+                "address_line2": "UNIT 202",
+                "address_line3": null,
+                "congressional_code": "05",
+                "zip4": "4053",
+                "zip5": "06051",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-11-27",
+            "Start Date": "2026-11-27",
+            "Award Amount": 60374.0,
+            "Awarding Agency": "Department of Justice",
+            "Awarding Sub Agency": "Offices, Boards and Divisions",
+            "Contract Award Type": "PURCHASE ORDER",
+            "NAICS": {
+                "code": "541199",
+                "description": "ALL OTHER LEGAL SERVICES"
+            },
+            "PSC": {
+                "code": "R424",
+                "description": "SUPPORT- PROFESSIONAL: EXPERT WITNESS"
+            },
+            "Description": "EXPERT WITNESS SERVICES / FY27ECU029",
+            "generated_internal_id": "CONT_AWD_15JPSS27P00000128_1501_-NONE-_-NONE-",
+            "awarding_agency_id": 252,
+            "agency_slug": "department-of-justice"
+        },
+        {
+            "internal_id": 367385359,
+            "Award ID": "15JPSS27P00000127",
+            "Recipient Name": "A1 LANGUAGE PROFESSIONALS LLC",
+            "Recipient UEI": "GENLGMXSKMB4",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "CT",
+                "state_name": "Connecticut",
+                "city_name": "NEW BRITAIN",
+                "county_code": "110",
+                "county_name": "CAPITOL",
+                "address_line1": "140 CLINIC DR",
+                "address_line2": "UNIT 202",
+                "address_line3": null,
+                "congressional_code": "05",
+                "zip4": "4053",
+                "zip5": "06051",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-11-27",
+            "Start Date": "2026-11-27",
+            "Award Amount": 60374.0,
+            "Awarding Agency": "Department of Justice",
+            "Awarding Sub Agency": "Offices, Boards and Divisions",
+            "Contract Award Type": "PURCHASE ORDER",
+            "NAICS": {
+                "code": "541199",
+                "description": "ALL OTHER LEGAL SERVICES"
+            },
+            "PSC": {
+                "code": "R424",
+                "description": "SUPPORT- PROFESSIONAL: EXPERT WITNESS"
+            },
+            "Description": "EXPERT WITNESS SERVICES / FY27ECU026",
+            "generated_internal_id": "CONT_AWD_15JPSS27P00000127_1501_-NONE-_-NONE-",
+            "awarding_agency_id": 252,
+            "agency_slug": "department-of-justice"
+        }
+    ],
+    "page_metadata": {
+        "page": 1,
+        "hasNext": true,
+        "last_record_unique_id": 367385359,
+        "last_record_sort_value": "1795737600000"
+    },
+    "messages": [
+        "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+    ]
+}

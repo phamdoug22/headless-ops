@@ -1,0 +1,170 @@
+{
+ "about": "Recipients already on the hand-built list (marketing/prospects/ics-sbir-phase2.csv). The pull never surfaces these as new.",
+ "recipients": [
+  {
+   "uei": "UXNVMEZDFNF7",
+   "name": "AKITA INNOVATIONS LLC",
+   "award": "CONT_AWD_N0002425CS018_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "S5SDX2NKH4J9",
+   "name": "APPLIED THIN FILMS, INC",
+   "award": "CONT_AWD_N0002426C3000_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "M8NLRG3BWMG8",
+   "name": "Altect Inc",
+   "award": "CONT_AWD_N6833526C0151_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "KQALHC62NA83",
+   "name": "BIG METAL ADDITIVE LLC",
+   "award": "CONT_AWD_N0002425CS077_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "MHNDB67F3YH7",
+   "name": "EXCELLERIX, LLC",
+   "award": "CONT_AWD_N6833526C0175_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "GGSCH7E78MH1",
+   "name": "FARAD POWER INC",
+   "award": "CONT_AWD_N6833525C0021_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "NLWWX8DE7KF9",
+   "name": "GAMMA REALITY INC",
+   "award": "CONT_AWD_HDTRA226C0010_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "QHNNBZLEWEA8",
+   "name": "GENERAL LASERTRONICS CORPORATION",
+   "award": "CONT_AWD_N0002425CS094_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "KWAYELLKNP86",
+   "name": "GET ENGINEERING CORP.",
+   "award": "CONT_AWD_N0002426C3029_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "HDBQW4BTEBP7",
+   "name": "GLOWSENS, LLC",
+   "award": "CONT_AWD_M6785425C5208_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "PDTMM5HGSUU3",
+   "name": "Intact Solutions, Inc",
+   "award": "CONT_AWD_140D0426C0015_1406_-NONE-_-NONE-"
+  },
+  {
+   "uei": "EP6ATL82LSS4",
+   "name": "JPANALYTICS LLC",
+   "award": "CONT_AWD_N6833526C1059_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "HNLQGVM4BA25",
+   "name": "Parallel Flight Technologies, Inc.",
+   "award": "CONT_AWD_N6833525C0254_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "GKFSZDJJ1R41",
+   "name": "RTSYNC CORP",
+   "award": "CONT_AWD_HQ086025CE058_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "DNRLBJJNKNL7",
+   "name": "SONOMA AEROSPACE LLC",
+   "award": "CONT_AWD_N0002426C3033_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "H5KAHX8QBF35",
+   "name": "Senvol LLC",
+   "award": "CONT_AWD_N0002425CS074_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "FHGEJ7LAHMB1",
+   "name": "ARORAE CORP",
+   "award": "CONT_AWD_N6833526C0156_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "MTJSGGR6R9G4",
+   "name": "Bodkin Design & Engineering LLC",
+   "award": "CONT_AWD_N6833525C0539_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "ZRUGAHKBA2N6",
+   "name": "CeraNova Corp",
+   "award": "CONT_AWD_HQ086026CE006_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "CC7WWF3GJ253",
+   "name": "EPIR, Inc.",
+   "award": "CONT_AWD_HQ086025CE050_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "GHTWNG7LQJK1",
+   "name": "Exo-Atmospheric Technologies LLC",
+   "award": "CONT_AWD_HQ086026CE045_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "MDA4L3AJHNJ7",
+   "name": "Forward Photonics LLC",
+   "award": "CONT_AWD_N6833525C0536_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "DJXELKH2ADS9",
+   "name": "GIRD SYSTEMS INC",
+   "award": "CONT_AWD_HQ086025CE001_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "XHMHKK9DXVF6",
+   "name": "GRAF RESEARCH CORPORATION",
+   "award": "CONT_AWD_HDTRA226C0005_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "M8KCZYW54M17",
+   "name": "INFERLINK CORP",
+   "award": "CONT_AWD_HDTRA226C0008_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "MNKGBEH2M2V3",
+   "name": "RAM Laboratories",
+   "award": "CONT_AWD_N0002426C3027_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "T39HLY9G7R15",
+   "name": "SENSING STRATEGIES, INC.",
+   "award": "CONT_AWD_HDTRA226C0006_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "RFY6CS4CXNM8",
+   "name": "UTRON KINETICS LLC",
+   "award": "CONT_AWD_HQ086026CE038_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "N5MDKHXE6ZJ8",
+   "name": "G2 OPS, INC.",
+   "award": "CONT_AWD_N0002425CS248_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "Y3XLZBWYMU96",
+   "name": "MECHANICAL SOLUTIONS LLC",
+   "award": "CONT_AWD_N0002425CS100_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "RH38DVLRT2N6",
+   "name": "McQ Inc.",
+   "award": "CONT_AWD_N0002426C3066_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "E7MNGQ56KYB7",
+   "name": "OPTIMIZATION TECHNOLOGIES, INC.",
+   "award": "CONT_AWD_HQ086025CE030_9700_-NONE-_-NONE-"
+  },
+  {
+   "uei": "NJ8LSUUYNHB1",
+   "name": "TAU TECHNOLOGIES LLC",
+   "award": "CONT_AWD_N0002426C3019_9700_-NONE-_-NONE-"
+  }
+ ]
+}

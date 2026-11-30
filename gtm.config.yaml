@@ -3,13 +3,14 @@ port: 5005
 
 claude:
   concurrency: 2       # headless claude runs at once
-  timeout_minutes: 10  # kill a run after this
-  max_turns: 60
+  timeout_minutes: 60  # kill a run after this. daily-leads researches 15+ sites, so it needs the room
+  max_turns: 400
 
 # Integrations from integrations/<name>/. Add one with: pnpm gtm add <name>
 # An enabled integration with a required env var unset is disabled until you set it.
 integrations:
   - cal-com
+  - usaspending      # free public API, no key
 
 # Event -> skill. The skill reads the signal from its payload file.
 on:
@@ -17,7 +18,43 @@ on:
 
 # Cron schedules, five fields, in the box's local time. Day-of-month and day-of-week must both match.
 # A schedule runs a pull, a skill, or both.
-schedules: []
+# usaspending signals are not routed one by one in `on`. The daily-leads skill reads the scored batch.
+schedules:
+  - name: daily-leads
+    cron: "0 7 * * 1-5"   # weekdays at 7:00
+    pull: usaspending
+    skill: daily-leads
+    input: { top: 15 }
 
 # Per-integration settings, read by pulls and actions.
-settings: {}
+settings:
+  usaspending:
+    # DoD contract data reaches USAspending about 90 days late, so the window is wider than the
+    # 120 days we call "new". The seen-list in data/state/usaspending.json keeps repeats out.
+    lookback_days: 210
+    # Cost-type: R award fee, S no fee, T cost sharing, U fixed fee, V incentive fee. Y T&M, Z labor hours.
+    pricing_codes: [R, S, T, U, V, Y, Z]
+    max_pages: 20            # per pricing code, 100 awards a page
+    max_lookups: 400         # recipients counted per run; the rest wait for the next run
+    max_window_awards: 6     # more new awards than this in the window reads as an established firm
+    min_score: 0
+    concurrency: 4
+    weights:
+      first_cost_type: 40    # no cost-type contract before this one
+      first_cost_type_days: 120
+      phase2: 30
+      sbir_other: 10
+      prior_contracts:       # contracts since FY2021, before this award
+        - { max: 3, points: 20 }
+        - { max: 10, points: 10 }
+        - { max: 27, points: 0 }
+      too_many_contracts: -50   # past the last tier: dropped
+      target_agency: 10
+      target_agencies: ["Department of Defense", "National Aeronautics and Space Administration"]
+      services_tm: 10
+      services_naics: ["54", "56", "51"]
+      recent: 10
+      recent_days: 30
+      small_award: -15
+      small_award_below: 150000
+      cost_reimbursement: 5

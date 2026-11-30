@@ -1,0 +1,179 @@
+{
+    "spending_level": "awards",
+    "limit": 4,
+    "results": [
+        {
+            "internal_id": 363156261,
+            "Award ID": "70RSAT26C00000022",
+            "Recipient Name": "PENDAR TECHNOLOGIES LLC",
+            "Recipient UEI": "EVJWXL9HAYN5",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "MA",
+                "state_name": "Massachusetts",
+                "city_name": "CAMBRIDGE",
+                "county_code": "017",
+                "county_name": "MIDDLESEX",
+                "address_line1": "30 SPINELLI PL",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "05",
+                "zip4": null,
+                "zip5": "02138",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-09-30",
+            "Start Date": "2026-09-30",
+            "Award Amount": 998003.26,
+            "Awarding Agency": "Department of Homeland Security",
+            "Awarding Sub Agency": "Office of Procurement Operations",
+            "Contract Award Type": "DEFINITIVE CONTRACT",
+            "NAICS": {
+                "code": "541720",
+                "description": "RESEARCH AND DEVELOPMENT IN THE SOCIAL SCIENCES AND HUMANITIES"
+            },
+            "PSC": {
+                "code": "AJ11",
+                "description": "GENERAL SCIENCE AND TECHNOLOGY R&D SERVICES; GENERAL SCIENCE AND TECHNOLOGY; BASIC RESEARCH"
+            },
+            "Description": "SBIR/LRBAA CONTRACT DHS SBIR 25.1 PHASE II TOPIC 1 FENTANYL ATTRIBUTION FORENSICS/SOURCE PROFILING",
+            "generated_internal_id": "CONT_AWD_70RSAT26C00000022_7001_-NONE-_-NONE-",
+            "awarding_agency_id": 766,
+            "agency_slug": "department-of-homeland-security"
+        },
+        {
+            "internal_id": 363156260,
+            "Award ID": "70RSAT26C00000018",
+            "Recipient Name": "TOYON RESEARCH CORPORATION",
+            "Recipient UEI": "PK1CB3L39XX8",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "CA",
+                "state_name": "California",
+                "city_name": "GOLETA",
+                "county_code": "083",
+                "county_name": "SANTA BARBARA",
+                "address_line1": "6800 CORTONA DR",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "24",
+                "zip4": "3134",
+                "zip5": "93117",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-09-30",
+            "Start Date": "2026-09-30",
+            "Award Amount": 999998.47,
+            "Awarding Agency": "Department of Homeland Security",
+            "Awarding Sub Agency": "Office of Procurement Operations",
+            "Contract Award Type": "DEFINITIVE CONTRACT",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AJ11",
+                "description": "GENERAL SCIENCE AND TECHNOLOGY R&D SERVICES; GENERAL SCIENCE AND TECHNOLOGY; BASIC RESEARCH"
+            },
+            "Description": "THE PURPOSE OF THIS NEW SBIR/LRBAA CONTRACT IS TO COMMIT $999,999.99 TO FACILITATE A NEW CONTRACT FOR SBIR PHASE II TOPIC 3: ON-PERSON SCREENING STREAM OF COMMERCE ANALYSIS TOOL.",
+            "generated_internal_id": "CONT_AWD_70RSAT26C00000018_7001_-NONE-_-NONE-",
+            "awarding_agency_id": 766,
+            "agency_slug": "department-of-homeland-security"
+        },
+        {
+            "internal_id": 363156263,
+            "Award ID": "70RSAT26C00000024",
+            "Recipient Name": "INTELLISENSE SYSTEMS INC",
+            "Recipient UEI": "C4Y5CNN55L37",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "CA",
+                "state_name": "California",
+                "city_name": "TORRANCE",
+                "county_code": "037",
+                "county_name": "LOS ANGELES",
+                "address_line1": "21041 S WESTERN AVE",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "43",
+                "zip4": "1727",
+                "zip5": "90501",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-09-29",
+            "Start Date": "2026-09-29",
+            "Award Amount": 999993.61,
+            "Awarding Agency": "Department of Homeland Security",
+            "Awarding Sub Agency": "Office of Procurement Operations",
+            "Contract Award Type": "DEFINITIVE CONTRACT",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AJ11",
+                "description": "GENERAL SCIENCE AND TECHNOLOGY R&D SERVICES; GENERAL SCIENCE AND TECHNOLOGY; BASIC RESEARCH"
+            },
+            "Description": "SBIR PHASE II AWARD - ON-PERSON SCREENING STREAM OF COMMERCE ANALYSIS TOOL",
+            "generated_internal_id": "CONT_AWD_70RSAT26C00000024_7001_-NONE-_-NONE-",
+            "awarding_agency_id": 766,
+            "agency_slug": "department-of-homeland-security"
+        },
+        {
+            "internal_id": 363019579,
+            "Award ID": "70RSAT26C00000014",
+            "Recipient Name": "ANALYTICAL AI, INC.",
+            "Recipient UEI": "KXN5HP5L8DP3",
+            "Recipient Location": {
+                "location_country_code": "USA",
+                "country_name": "UNITED STATES",
+                "state_code": "AL",
+                "state_name": "Alabama",
+                "city_name": "BIRMINGHAM",
+                "county_code": "073",
+                "county_name": "JEFFERSON",
+                "address_line1": "1531 3RD AVE N STE 120",
+                "address_line2": null,
+                "address_line3": null,
+                "congressional_code": "07",
+                "zip4": "1828",
+                "zip5": "35203",
+                "foreign_postal_code": null,
+                "foreign_province": null
+            },
+            "Base Obligation Date": "2026-09-28",
+            "Start Date": "2026-09-30",
+            "Award Amount": 1243602.86,
+            "Awarding Agency": "Department of Homeland Security",
+            "Awarding Sub Agency": "Office of Procurement Operations",
+            "Contract Award Type": "DEFINITIVE CONTRACT",
+            "NAICS": {
+                "code": "541715",
+                "description": "RESEARCH AND DEVELOPMENT IN THE PHYSICAL, ENGINEERING, AND LIFE SCIENCES (EXCEPT NANOTECHNOLOGY AND BIOTECHNOLOGY)"
+            },
+            "PSC": {
+                "code": "AJ11",
+                "description": "GENERAL SCIENCE AND TECHNOLOGY R&D SERVICES; GENERAL SCIENCE AND TECHNOLOGY; BASIC RESEARCH"
+            },
+            "Description": "SBIR PHASE III R&D FOR LIMITED MOBILITY PASSENGERS SCREENING.",
+            "generated_internal_id": "CONT_AWD_70RSAT26C00000014_7001_-NONE-_-NONE-",
+            "awarding_agency_id": 766,
+            "agency_slug": "department-of-homeland-security"
+        }
+    ],
+    "page_metadata": {
+        "page": 1,
+        "hasNext": true,
+        "last_record_unique_id": 363019579,
+        "last_record_sort_value": "1790553600000"
+    },
+    "messages": [
+        "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. "
+    ]
+}

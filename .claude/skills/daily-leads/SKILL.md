@@ -1,0 +1,98 @@
+---
+name: daily-leads
+description: Turn the day's top scored USAspending leads into a researched digest at data/digests/YYYY-MM-DD.md (plus .csv and .json), in the same columns as the hand-built list. Light research only: the company's own site and team page with curl. Never contacts anyone and never scrapes LinkedIn. Runs after the usaspending pull on the weekday schedule. Triggers on `/daily-leads <payloadPath>`.
+---
+
+# daily-leads
+
+You run headless. Nobody is watching. Never ask a question; make the call and say what you assumed. Nothing here sends an email, fills a form or posts anything.
+
+## 1. Read the payload
+
+`cat` the argument. It holds `jobId`, `token`, `completeUrl` and `input`. `input.top` is how many leads to keep (default 15). Run by hand with no payload: use 15 and skip step 6's POST.
+
+## 2. Get the leads
+
+```bash
+pnpm -s gtm tool usaspending top '{"n": 30}'
+```
+
+You get more than you keep, so you can drop bad fits and still reach `top`. Each lead has: `uei`, `name`, `location`, `naics`, `naicsDescription`, `agency`, `subAgency`, `amount`, `signedOn`, `startDate`, `awardUrl`, `pricingType`, `description`, `phase2`, `priorContracts`, `priorCostType`, `score`, `reasons`, `card`, `findOnLinkedIn`. Work them in score order. An empty list: write an empty digest (step 5) and complete with "no new leads".
+
+Read every card in `icp/*.md` first. `card` names the best match. The `## Pitch` lines are the only way you describe us. `## Proof` is empty: never claim a customer.
+
+## 3. Research each lead (budget: about 2 minutes each)
+
+Find the website. Use WebSearch for `"<name>" <city> <state>` when you have it, or `curl -sL "https://html.duckduckgo.com/html/?q=<name>+<city>"` and read the result links. Confirm the site is the same company (name, town, field of work). No confident match: leave Website empty and say so in Notes.
+
+Then fetch with curl, following redirects, with a 15 second timeout:
+
+```bash
+curl -sL --max-time 15 -A "Mozilla/5.0" "<site>" | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 6000
+```
+
+Try the home page, then the team page (`/team`, `/about`, `/about-us`, `/leadership`, `/company`, or the link on the home page), then `/contact` and `/careers` if they exist. Find:
+
+- **Decision maker:** founder, CEO or president, with title. Mark `Name verified` as `verified (company <page> page)` when the site names them, `unverified (<source>)` otherwise.
+- **Finance or contracts staff:** any CFO, controller, VP finance, finance manager, contracts manager or director of contracts. Put the name and source in `Finance or contracts contact`. Summarise in `In-house gov accounting` ("None seen. Team is CEO, CTO and engineers." or "Controller listed on team page").
+- **Employees:** from the team page count or the site's own words. Say how you know. Unknown is fine.
+- **One-line description** of what they do, plain words, for `Why this fit`.
+- **A specific hook** for `Hook for outreach`: the award itself in plain words (agency, Phase II, what it is for, from `description`) plus one true fact from their site (a product, a second award, a hiring post). Never invent one.
+- **Public email or phone** from their contact page.
+- **Company LinkedIn** only if their own site links to it. **Person LinkedIn** stays empty unless their site links to it.
+
+Never log in anywhere. Never fetch linkedin.com. `Find on LinkedIn` is a people-search URL a human clicks:
+`https://www.linkedin.com/search/results/people/?keywords=<First%20Last%20COMPANY>` with the decision maker's name, or `findOnLinkedIn` as given when you have no name.
+
+Never invent a person, a title, a headcount or a fact. A short, true row beats a full, guessed one.
+
+## 4. Judge fit and drop
+
+Drop the lead (list it under `dropped` with one clause why) when research shows a disqualifier from the card: a large firm, a CFO, controller or contracts staff, a university or nonprofit, a big govcon CPA named as their accountant, or only fixed-price work. Also drop a firm that is plainly not the recipient (a parent company, a different firm with the same name).
+
+Keep the rest until you have `top` rows. Grade each kept row:
+
+- `A`: founder-run, no finance or contracts staff seen, cost-type award, few prior contracts.
+- `B`: likely fit with one open question (headcount unknown, T&M only, site thin).
+- `C`: weak: some back office, or many prior contracts.
+
+## 5. Write the digest
+
+Build one JSON file in the scratch dir (`data/tmp/daily-leads.json`) and hand it to the writer, which renders the markdown, the CSV and the JSON and marks every lead (kept and dropped) so tomorrow skips them:
+
+```json
+{ "date": "<today, YYYY-MM-DD>",
+  "rows": [ { "Fit": "A", "Company": "...", "Website": "...", "HQ": "...", "Employees": "...",
+    "Decision maker": "...", "Title": "...", "Name verified": "...", "Person LinkedIn": "",
+    "Find on LinkedIn": "...", "Company LinkedIn": "...", "Finance or contracts contact": "",
+    "Their LinkedIn": "", "Public email or phone": "...", "Agency": "<subAgency or agency>",
+    "Award": "$1,234,567", "Award start": "<signedOn>", "Award record": "<awardUrl>",
+    "Hook for outreach": "...", "Why this fit": "...", "In-house gov accounting": "...",
+    "Status": "Not contacted", "Last touch": "", "Notes": "...", "Sources": "<urls, space separated>",
+    "UEI": "<uei>", "Score": "<score>", "Score reasons": "<reasons joined with '; '>", "ICP card": "<card>" } ],
+  "dropped": [ { "company": "...", "uei": "...", "why": "..." } ] }
+```
+
+```bash
+pnpm -s gtm tool usaspending write-digest '{"file":"data/tmp/daily-leads.json"}'
+```
+
+Copy rules for every cell: short, plain, everyday words. No em dashes. No middle dots. Do not name any of our vendors or tools. Use `HQ` as "City, ST" from the site or from `location`.
+
+## 6. Complete
+
+One POST, then stop.
+
+```bash
+curl -s -X POST "$completeUrl" -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -d @- <<'JSON'
+{ "summary": "<n> leads in data/digests/<date>.md (<a> A, <b> B, <c> C), <d> dropped. Top: <company>, <hook in six words>" }
+JSON
+```
+
+Then reply with that one line.
+
+## Later steps (not here yet)
+
+- Drafting: `data/digests/<date>.json` rows feed `/draft-first-email`, one draft per A row, stored at `/drafts` for review.
+- Gmail drafts: a `gmail` write integration would turn an approved draft into a Gmail draft. Never a send.
+- Follow-ups and sheet sync: read `Status` and `Last touch` from the same rows.
