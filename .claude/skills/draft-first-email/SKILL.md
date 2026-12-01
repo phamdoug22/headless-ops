@@ -22,13 +22,14 @@ No email address and no name plus domain: complete with `summary: "skipped: no r
 ## 3. Write
 
 Rules:
-- Under 90 words. One idea. One ask.
+- Under 100 words, intro and signature included. One idea. One ask.
 - First line is about them: the signal (they signed up, they starred the repo, they visited pricing) or the one true fact you found. No flattery.
 - Second part: what we do for people like them, in the card's words.
 - Ask: a yes/no question or a 15-minute call. No calendar links unless the card gives one.
 - Plain text. No bullet points, no bold, no em dashes, no "I hope this finds you well".
 - Never invent a customer, a metric or a quote. Use only the card's `## Proof`.
-- Sign as the card's `[sender]` name.
+- After the first line, add the card's `[sender] intro` as its own short line, word for word. Never add to it: no department, role, clearance or agency connection.
+- Sign off with the card's `[sender] signature`, word for word.
 
 Subject: under 6 words, lower-case is fine, no clickbait.
 
