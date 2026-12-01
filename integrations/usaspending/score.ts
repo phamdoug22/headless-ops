@@ -8,6 +8,8 @@ import { monthYear } from "./held-score.ts";
 export interface Facts {
   naics?: string;
   psc?: string;
+  /** The lead award's description, for spotting license and hardware resale. */
+  description?: string;
   /** Field from the lead award's NAICS code. */
   field: Field | null;
   /** Field from its PSC code. */
@@ -131,6 +133,9 @@ export function short(n: number): string {
   return `$${Math.round(n)}`;
 }
 
+/** Award descriptions that read as buying licenses or subscriptions, not engineering. */
+const RESALE_WORDS = /\b(licen[cs]es?|subscriptions?|renewals?|maintenance and support|brand name)\b/i;
+
 const byMin = (tiers: MinTier[]) => [...tiers].sort((a, b) => b.min - a.min);
 
 export function score(f: Facts, w: Weights = DEFAULT_WEIGHTS): Score {
@@ -147,6 +152,7 @@ export function score(f: Facts, w: Weights = DEFAULT_WEIGHTS): Score {
     if (f.pscField === f.field) add(w.psc_agrees, `PSC ${f.psc} agrees`);
   } else if (f.pscField) add(w.psc_only, `${FIELD_LABEL[f.pscField]} work (PSC ${f.psc})`);
   if (isResale(f.psc)) add(w.resale, `IT products (PSC ${f.psc}), likely resale`);
+  else if (f.description && RESALE_WORDS.test(f.description)) add(w.resale, "software licenses or renewals, likely resale");
 
   if (f.phase3) add(w.phase3, "SBIR Phase III, moving toward production");
   else if (f.phase2) add(w.phase2, "SBIR or STTR Phase II");
@@ -202,6 +208,12 @@ const SHORT: Record<string, string> = {
   "National Aeronautics and Space Administration": "NASA",
   "Department of Homeland Security": "DHS",
   "Department of Energy": "DOE",
+  "U.S. Coast Guard": "the Coast Guard",
+  "U.S. Customs and Border Protection": "CBP",
+  "U.S. Citizenship and Immigration Services": "USCIS",
+  "U.S. Immigration and Customs Enforcement": "ICE",
+  "Cybersecurity and Infrastructure Security Agency": "CISA",
+  "General Services Administration": "GSA",
 };
 
 /** A short, plain name for the buyer: the sub-agency when we know it, else the agency. */
@@ -247,6 +259,8 @@ export function hook(
   const out = [`${who.charAt(0).toUpperCase()}${who.slice(1)} awarded them ${short(f.amount)}${when}${desc ? ` for ${desc}` : ""}.`];
   if (f.recent !== null && f.prior !== null && f.recent >= w.step_up_min_recent && f.prior < w.new_to_federal_below) {
     out.push(`Their federal work went from almost none to ${short(f.recent)} in ${f.historyMonths} months.`);
+  } else if (s.growth !== null && s.growth >= 5 && f.recent !== null && f.prior !== null && f.recent >= w.step_up_min_recent) {
+    out.push(`Their federal work went from ${short(f.prior)} to ${short(f.recent)}, comparing the last ${f.historyMonths} months with the ${f.historyMonths} before.`);
   } else if (s.growth !== null && s.growth >= 1.5 && f.recent !== null && f.recent >= w.step_up_min_recent) {
     out.push(`Their federal work is up about ${s.growth >= 3 ? Math.round(s.growth) : s.growth.toFixed(1)}x on the ${f.historyMonths} months before.`);
   } else if (f.windowAwards >= 2) {

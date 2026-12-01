@@ -82,6 +82,20 @@ export function splitHistory(rows: Array<{ fy: number; q: number; amount: number
   return { recent: Math.round(recent), prior: Math.round(prior) };
 }
 
+/** Up to `n` items, one from each bucket in turn, keeping each bucket's order. */
+export function takeTurns<T>(items: T[], bucket: (t: T) => string, n: number): T[] {
+  const queues = new Map<string, T[]>();
+  for (const t of items) {
+    const k = bucket(t);
+    queues.set(k, [...(queues.get(k) ?? []), t]);
+  }
+  const out: T[] = [];
+  while (out.length < n && [...queues.values()].some((q) => q.length)) {
+    for (const q of queues.values()) if (q.length && out.length < n) out.push(q.shift()!);
+  }
+  return out;
+}
+
 /**
  * The growth lens. New awards in the lookback window to small businesses in software, engineering, R&D and aerospace NAICS
  * codes, any pricing. Each recipient's contract history (by quarter) gives growth and a rough size. Firms that scored too low
@@ -138,6 +152,7 @@ export async function pullGrowth(ctx: PullContext, now = new Date()): Promise<Si
     return {
       naics: a.naics,
       psc: a.psc,
+      description: a.description,
       field: naicsField(a.naics, groups),
       pscField: pscField(a.psc),
       phase2: g.phase2,
@@ -154,13 +169,13 @@ export async function pullGrowth(ctx: PullContext, now = new Date()): Promise<Si
     };
   };
 
-  // The history lookups are the slow part, so spend them on the firms that already look best from their awards alone.
-  const candidates = fresh
+  // The history lookups are the slow part, so spend them on the firms that already look best from their awards alone,
+  // taking turns across fields so SBIR-heavy R&D does not crowd out software, engineering and aerospace.
+  const ranked = fresh
     .filter((g) => !exclude.test(g.best.name))
     .map((g) => ({ g, pre: score(factsOf(g, null, null), weights).score }))
-    .sort((a, b) => b.pre - a.pre || b.g.amount - a.g.amount)
-    .slice(0, maxLookups)
-    .map((x) => x.g);
+    .sort((a, b) => b.pre - a.pre || b.g.amount - a.g.amount);
+  const candidates = takeTurns(ranked, (x) => naicsField(x.g.best.naics, groups) ?? pscField(x.g.best.psc) ?? "other", maxLookups).map((x) => x.g);
 
   const cur = fiscalQuarter(now);
   const first = shiftQuarter(cur.fy, cur.q, -(quarters * 2 - 1));

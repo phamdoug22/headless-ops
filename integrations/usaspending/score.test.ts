@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fiscalQuarter, quarterStart, shiftQuarter } from "./api.ts";
 import { naicsField, naicsGroups, pscField } from "./codes.ts";
-import { splitHistory } from "./index.ts";
+import { splitHistory, takeTurns } from "./index.ts";
 import { DEFAULT_WEIGHTS, agencyShort, hook, phaseOf, plainDescription, score, short, weightsFrom, type Facts } from "./score.ts";
 
 const base: Facts = {
@@ -64,6 +64,12 @@ describe("usaspending growth score", () => {
     expect(s.reasons).toContain("about $200k a year in contracts, likely under 20 people (-15)");
   });
 
+  it("marks license and renewal buys down as resale", () => {
+    const s = score({ ...base, psc: "DA10", description: "ONE BASE YEAR AND TWO OPTION YEARS OF INGRES SOFTWARE LICENSE" });
+    expect(s.reasons).toContain("software licenses or renewals, likely resale (-25)");
+    expect(score({ ...base, description: "DATA INTEGRATION SUPPORT" }).reasons.some((r) => r.includes("resale"))).toBe(false);
+  });
+
   it("skips history points when the lookup was skipped", () => {
     const s = score({ ...base, recent: null, prior: null });
     expect(s.annual).toBeNull();
@@ -94,6 +100,10 @@ describe("usaspending hook", () => {
     expect(hook(fresh, { agency: "National Aeronautics and Space Administration", signedOn: "2026-10-01", description: "" }, score(fresh))).toContain("NASA awarded them $3.2M in October 2026. Their federal work went from almost none to $2M in 18 months.");
     const flat = { ...base, recent: 2_000_000, prior: 2_000_000, windowAwards: 3 };
     expect(hook(flat, { signedOn: "2026-10-01", description: "X" }, score(flat))).toContain("It is one of 3 new awards in recent months.");
+    const steep = { ...base, recent: 18_900_000, prior: 110_000 };
+    expect(hook(steep, { subAgency: "U.S. Coast Guard", signedOn: "2026-07-01", description: "X" }, score(steep))).toContain(
+      "The Coast Guard awarded them $3.2M in July 2026 for x. Their federal work went from $110k to $18.9M, comparing the last 18 months with the 18 before.",
+    );
   });
 
   it("cleans descriptions and agency names", () => {
@@ -120,6 +130,11 @@ describe("usaspending codes and quarters", () => {
     expect(pscField("1560")).toBe("aerospace");
     expect(pscField("7B20")).toBeNull();
     expect(naicsGroups({ rd: ["54171", "541715"] }).rd).toEqual(["541715"]);
+  });
+
+  it("takes lookups in turns across fields", () => {
+    const items = ["rd1", "rd2", "rd3", "rd4", "sw1", "aero1"];
+    expect(takeTurns(items, (s) => s.replace(/\d/, ""), 4)).toEqual(["rd1", "sw1", "aero1", "rd2"]);
   });
 
   it("works in federal fiscal quarters", () => {
