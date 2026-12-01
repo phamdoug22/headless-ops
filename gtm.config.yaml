@@ -11,7 +11,6 @@ claude:
 integrations:
   - cal-com
   - usaspending      # free public API, no key
-  - job-boards       # public Greenhouse, Lever and Ashby boards, no key
 
 # Event -> skill. The skill reads the signal from its payload file.
 on:
@@ -25,79 +24,49 @@ schedules:
     cron: "0 7 * * 1-5"   # weekdays at 7:00
     pull: usaspending
     skill: daily-leads
-    input: { top: 15, drafts: 5 }
+    input: { top: 15, held_top: 10 }
 
 # Per-integration settings, read by pulls and actions.
 settings:
   usaspending:
-    # The AI engineering lens: small and midsized firms with growing federal work in software, engineering,
-    # R&D and aerospace or manufacturing codes. DoD contract data reaches USAspending about 90 days late, so the
-    # window is wider than "recent". Emitted firms never come back; low scorers are checked again after recheck_days.
+    # DoD contract data reaches USAspending about 90 days late, so the window is wider than the
+    # 120 days we call "new". The seen-list in data/state/usaspending.json keeps repeats out.
     lookback_days: 210
-    naics_groups:            # 2, 4 or 6 digit codes only (the API refuses 3 and 5)
-      software: ["5415", "518210", "513210", "511210", "519290"]
-      engineering: ["541330", "541380", "541690", "541990"]
-      rd: ["541713", "541715"]
-      aerospace: ["3364", "3345", "3344", "3342", "3341", "3336", "3329", "3327", "336992"]
-    max_pages: 8             # per group, 100 awards a page, biggest first
-    min_award: 250000
-    max_award: 20000000      # one award over this usually means a firm past our size
-    max_lookups: 150         # firms whose quarterly history we pull per run, best first; the rest wait
-    history_months: 18       # growth compares the last 18 months of contract obligations with the 18 before
-    recheck_days: 90
-    min_score: 30
-    # Names never surfaced: schools, and joint ventures.
-    exclude_names: "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS|INSTITUTE OF TECHNOLOGY|\\bJV\\d*\\b|JOINT VENTURE"
+    # Cost-type: R award fee, S no fee, T cost sharing, U fixed fee, V incentive fee. Y T&M, Z labor hours.
+    pricing_codes: [R, S, T, U, V, Y, Z]
+    max_pages: 20            # per pricing code, 100 awards a page
+    max_lookups: 200         # recipients counted per run, best first; the rest wait for the next run
+    min_award: 150000        # skip awards below this (mostly small T&M orders)
+    max_window_awards: 6     # more new awards than this in the window reads as an established firm
+    min_score: 0
+    # Names never surfaced: schools, and joint ventures (their members keep the books).
+    exclude_names: "UNIVERSITY|COLLEGE|SCHOOL OF|RESEARCH FOUNDATION|REGENTS|\\bJV\\d*\\b|JOINT VENTURE"
     concurrency: 2
     min_interval_ms: 2000    # at least this long between API calls. Faster than about 30 a minute and the API drops us for a few minutes
     weights:
-      field: { software: 20, engineering: 15, rd: 15, aerospace: 15 }
-      psc_agrees: 5
-      psc_only: 10
-      resale: -25            # PSC 7, IT products: resale, not engineering
-      phase3: 20
-      phase2: 15
-      sbir_other: 5
+      first_cost_type: 40    # no cost-type contract before this one
+      first_cost_type_days: 120
+      phase2: 30
+      sbir_other: 10
+      prior_contracts:       # contracts since FY2021, before this award
+        - { max: 3, points: 20 }
+        - { max: 10, points: 10 }
+        - { max: 27, points: 0 }
+      too_many_contracts: -50   # past the last tier: dropped
       target_agency: 10
-      target_agencies: ["Department of Defense", "Department of Homeland Security", "National Aeronautics and Space Administration", "Department of Energy"]
-      window_awards:
-        - { min: 4, points: 15 }
-        - { min: 2, points: 8 }
-      big_award:
-        - { min: 5000000, points: 15 }
-        - { min: 1000000, points: 10 }
-      step_up:               # last 18 months over the 18 before, with at least step_up_min_recent in the last 18
-        - { min: 3, points: 30 }
-        - { min: 2, points: 20 }
-        - { min: 1.5, points: 10 }
-      step_up_min_recent: 1000000
-      new_to_federal: 15     # under new_to_federal_below before, at least step_up_min_recent now
-      new_to_federal_below: 100000
-      shrinking: -10
-      shrinking_below: 0.5
-      size:                  # contract obligations a year, a rough proxy for 20 to 500 people
-        - { min: 150000000, points: -50, drop: true, label: "likely over 500 people" }
-        - { min: 80000000, points: 0, label: "large for us" }
-        - { min: 2000000, points: 15, label: "sized for about 20 to 500 people" }
-        - { min: 500000, points: 5, label: "small" }
-        - { min: 0, points: -15, label: "likely under 20 people" }
-      recent: 5
+      target_agencies: ["Department of Defense", "National Aeronautics and Space Administration"]
+      services_tm: 10
+      services_naics: ["54", "56", "51"]
+      recent: 10
       recent_days: 30
-    # The hiring lens: open Greenhouse, Lever and Ashby boards for the best leads, by guessed slug. No key.
-    # Most small contractors use other job sites, so expect few hits. Points only for boards that name the company.
-    hiring:
-      enabled: true
-      max_checks: 40
-      ai_points: 15
-      other_points: 10
-      max_points: 20
-      min_interval_ms: 1000  # per board
-      miss_ttl_days: 30      # a slug that was not found is not tried again for this long
-      hit_ttl_hours: 20
-    # Retired: the incurred cost lens for small firms on older fee-bearing cost-plus contracts. Code and tests stay.
-    # Fee held until filing and closeout (FAR 52.216-8 and 52.216-10). enabled: false turns it off.
+      small_award: -15
+      small_award_below: 150000
+      cost_reimbursement: 5
+    # Second lens: small firms on older fee-bearing cost-plus contracts whose fee can be held until
+    # they file and close out (FAR 52.216-8 and 52.216-10: a reserve of up to 15% of fee or $100,000).
+    # Runs after the new-award lens in the same pull and shares its seen-list. enabled: false turns it off.
     held_money:
-      enabled: false
+      enabled: true
       pricing_codes: [R, U, V]   # award, fixed, incentive fee. T&M, labor hours, no fee and cost sharing carry no fee to hold
       signed_from: "2021-01-01"
       min_start_age_days: 730    # ended, or started at least 2 years ago

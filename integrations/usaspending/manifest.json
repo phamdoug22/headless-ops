@@ -1,24 +1,22 @@
 {
   "name": "usaspending",
   "kind": "pull",
-  "description": "New contract awards to small businesses from USAspending.gov in software, engineering, R&D and aerospace or manufacturing codes, scored for AI engineering fit: award growth over the last 18 months, a size proxy from contract history, SBIR Phase II and III, and optional job board hiring signals. One signal per new recipient. The retired held-money lens is off by default. No key.",
+  "description": "Cost-type and T&M contract awards to small businesses from USAspending.gov, scored for ICE fit: new awards, plus older fee-bearing cost-plus work whose fee can be held (held money). One signal per new recipient. No key.",
   "env": [],
-  "events": ["usaspending.award.growth", "usaspending.award.new", "usaspending.award.held"],
+  "events": ["usaspending.award.new", "usaspending.award.held"],
   "skills": ["daily-leads"],
   "schedule": "0 7 * * 1-5",
   "defaults": {
     "settings": {
-      "lookback_days": 210,
-      "max_pages": 8,
-      "min_award": 250000,
-      "max_award": 20000000,
-      "max_lookups": 150,
-      "history_months": 18,
-      "recheck_days": 90,
-      "min_score": 30,
+      "lookback_days": 120,
+      "pricing_codes": ["R", "S", "T", "U", "V", "Y", "Z"],
+      "max_pages": 20,
+      "max_lookups": 200,
+      "min_award": 150000,
+      "max_window_awards": 6,
+      "min_score": 0,
       "concurrency": 2,
-      "min_interval_ms": 2000,
-      "hiring": { "enabled": false, "max_checks": 40 }
+      "min_interval_ms": 2000
     }
   }
 }
