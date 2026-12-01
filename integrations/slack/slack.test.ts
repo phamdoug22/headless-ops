@@ -21,6 +21,6 @@ describe("slack", () => {
   it("turns a Slack error into a thrown error", async () => {
     process.env.SLACK_BOT_TOKEN = "xoxb-test";
     vi.stubGlobal("fetch", vi.fn(async () => new Response('{"ok":false,"error":"channel_not_found"}', { status: 200 })));
-    await expect(integration.actions!.post!({ text: "x", channel: "#nope" }, {})).rejects.toThrow("channel_not_found");
+    await expect(integration.actions!.post!({ text: "x" }, {})).rejects.toThrow("channel_not_found");
   });
 });

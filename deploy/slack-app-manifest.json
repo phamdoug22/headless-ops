@@ -8,7 +8,7 @@
     "bot_user": { "display_name": "Tentrus GTM", "always_online": false }
   },
   "oauth_config": {
-    "scopes": { "bot": ["chat:write", "chat:write.public"] }
+    "scopes": { "bot": ["chat:write"] }
   },
   "settings": {
     "org_deploy_enabled": false,
