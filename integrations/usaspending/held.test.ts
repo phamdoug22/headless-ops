@@ -38,7 +38,7 @@ function mockApi(calls: Array<{ url: string; body?: Record<string, any> }> = [])
         const uei = body!.filters.recipient_search_text[0] as string;
         return new Response(JSON.stringify({ results: { contracts: COUNTS[uei] ?? 0 } }), { status: 200 });
       }
-      const code = body!.filters.contract_pricing_type_codes[0] as string;
+      const code = body!.filters.contract_pricing_type_codes?.[0] as string | undefined; // the growth lens searches by NAICS and gets nothing here
       return new Response(code === "V" ? held : empty, { status: 200 });
     }),
   );
