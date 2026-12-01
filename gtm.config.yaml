@@ -11,6 +11,8 @@ claude:
 integrations:
   - cal-com
   - usaspending      # free public API, no key
+  - slack            # morning digest and alerts. SLACK_BOT_TOKEN, SLACK_CHANNEL
+  - apollo           # finds the right person and email at each lead. APOLLO_API_KEY
 
 # Event -> skill. The skill reads the signal from its payload file.
 on:
