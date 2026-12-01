@@ -151,6 +151,8 @@ describe("usaspending digest", () => {
     const csv = readFileSync(out.csv, "utf8").split("\n");
     expect(csv[0]!.startsWith('"Fit","Company","Website","HQ","Employees","Decision maker"')).toBe(true);
     expect(csv[0]!.split(",")).toHaveLength(COLUMNS.length);
+    expect(csv[0]).toContain('"Hook for outreach","Hiring signal","Why this fit","Engineering team"');
+    expect(csv[0]).not.toContain("gov accounting");
     expect(csv[1]).toContain('"Example Labs, Inc"');
     const md = readFileSync(out.md, "utf8");
     expect(md).toContain("## 1. Example Labs, Inc (Fit A, score 95)");

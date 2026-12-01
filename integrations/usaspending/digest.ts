@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { DATA_DIR } from "../../src/env.ts";
 import { writeJson } from "../../src/persist.ts";
 
-/** The hand-built list's columns, in order (marketing/prospects/ics-sbir-phase2.csv), then our own. */
+/** The outreach sheet's columns, in order, then our own. Same shape as the old hand-built list, with engineering columns in place of the accounting ones. */
 export const COLUMNS = [
   "Fit",
   "Company",
@@ -16,7 +16,7 @@ export const COLUMNS = [
   "Person LinkedIn",
   "Find on LinkedIn",
   "Company LinkedIn",
-  "Finance or contracts contact",
+  "Technical lead",
   "Their LinkedIn",
   "Public email or phone",
   "Agency",
@@ -24,8 +24,9 @@ export const COLUMNS = [
   "Award start",
   "Award record",
   "Hook for outreach",
+  "Hiring signal",
   "Why this fit",
-  "In-house gov accounting",
+  "Engineering team",
   "Status",
   "Last touch",
   "Notes",
@@ -64,7 +65,7 @@ export function toCsv(rows: Row[]): string {
   return [COLUMNS.map(csvCell).join(","), ...rows.map((r) => COLUMNS.map((c) => csvCell(r[c] ?? "")).join(","))].join("\n") + "\n";
 }
 
-const CARD_FIELDS = ["Website", "HQ", "Employees", "Decision maker", "Title", "Name verified", "Find on LinkedIn", "Finance or contracts contact", "Public email or phone", "Agency", "Award", "Award start", "Award record", "Hook for outreach", "Why this fit", "Score reasons"] as const;
+const CARD_FIELDS = ["Website", "HQ", "Employees", "Decision maker", "Title", "Name verified", "Find on LinkedIn", "Technical lead", "Public email or phone", "Agency", "Award", "Award start", "Award record", "Hook for outreach", "Hiring signal", "Why this fit", "Engineering team", "Score reasons"] as const;
 
 /** One short card per lead, then what research dropped, then the full table. */
 function section(out: string[], rows: Row[], dropped: Dropped[], h: string): void {
@@ -86,7 +87,7 @@ const plural = (n: number) => `${n} new lead${n === 1 ? "" : "s"}`;
 
 /** New-award leads first, then the held-money section when there is one. */
 export function toMarkdown(date: string, rows: Row[], dropped: Dropped[], held?: Held): string {
-  const out = [`# Daily leads ${date}`, "", `${plural(rows.length)} from USAspending. Nothing was sent. Same columns as the hand-built list; the CSV next to this file pastes straight into the sheet.`, ""];
+  const out = [`# Daily leads ${date}`, "", `${plural(rows.length)} from USAspending. Nothing was sent. The CSV next to this file pastes straight into the outreach sheet.`, ""];
   section(out, rows, dropped, "##");
   if (held) {
     out.push(
