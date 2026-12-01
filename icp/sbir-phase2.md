@@ -18,7 +18,7 @@ reject_titles = ["CFO", "Controller", "Contracts Manager", "Director of Contract
 name  = "Douglas Pham"
 email = "douglas@tentrus.com"
 intro = "I'm Douglas. I used to work at the CIA, and now I run Tentrus."
-signature = "Douglas Pham\nFounder, tentrus.com"
+signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # Small firm with a new SBIR or STTR Phase II

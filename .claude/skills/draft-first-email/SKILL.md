@@ -28,6 +28,7 @@ Rules:
 - Labor-hour and T&M awards may not need a filing. Never say they must file. Ask whether FAR 52.216-7 is in their contract, then say what it means if it is. The honest stake: a late filing can hold up final payments. Nothing scarier.
 - Say "incurred cost submission" once, then "that filing" or "it". Never say "first" unless you know they have never filed. Use "I", not "we".
 - Close with an easy yes/no, like "Is the clause in yours? A yes or no is plenty." No call ask in a first email; offer a call only after they reply.
+- No links or web addresses anywhere, including the sign-off.
 - Generic inbox (info@, contact@): greet "Hi <Company> team," and end the ask with "If this should go to someone else, could you pass it along?" If you know the person but only have a shared inbox, put their first name in the subject.
 - Banned: "Quick question", "15-minute call", "landed", "picked up", "I wanted to reach out", "hope this finds you well", verb-less tagline fragments, em dashes, bullets, bold, links.
 - Under 100 words including the sign-off. The first line after the intro must not repeat the subject.
