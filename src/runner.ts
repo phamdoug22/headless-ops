@@ -42,10 +42,11 @@ export function claudeEnv(): NodeJS.ProcessEnv {
   const child = { ...process.env };
   // A subscription token wins. With both set, `claude` would bill the API key.
   if (child.CLAUDE_CODE_OAUTH_TOKEN) delete child.ANTHROPIC_API_KEY;
-  // Runs read web pages, so keep integration keys out of their environment; a `printenv` will not show them.
-  // `pnpm gtm tool` loads .env in its own process. This narrows, not closes, the gap: a run is the same
-  // Unix user and could still read .env. The full fix is a separate user, as in docs on the asteroidai design.
-  for (const k of ["SLACK_BOT_TOKEN", "APOLLO_API_KEY", "EXA_API_KEY", "ATTIO_API_KEY", "GITHUB_TOKEN", "RB2B_TOKEN", "CALCOM_WEBHOOK_SECRET", "SIGNUP_SECRET"]) delete child[k];
+  // Runs read web pages, so keep every secret but Claude's own login out of their environment; a `printenv`
+  // will not show them. `pnpm gtm tool` loads .env in its own process. This narrows, not closes, the gap: a run
+  // is the same Unix user and could still read .env. The full fix is running the agent as a separate user.
+  const keep = new Set(["CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"]);
+  for (const k of Object.keys(child)) if (/(TOKEN|SECRET|KEY|PASSWORD)$/i.test(k) && !keep.has(k)) delete child[k];
   return child;
 }
 
