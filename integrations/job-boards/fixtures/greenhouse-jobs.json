@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    { "id": 101, "title": "Senior Machine Learning Engineer", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/101", "location": { "name": "Huntsville, AL" }, "updated_at": "2026-11-20T10:00:00-05:00" },
+    { "id": 102, "title": "Software Engineer II, Flight Software", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/102", "location": { "name": "Huntsville, AL" }, "updated_at": "2026-11-18T10:00:00-05:00" },
+    { "id": 103, "title": "Systems Integration Engineer", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/103", "location": { "name": "Dayton, OH" }, "updated_at": "2026-11-10T10:00:00-05:00" },
+    { "id": 104, "title": "Data Engineer", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/104", "location": { "name": "Remote" }, "updated_at": "2026-11-09T10:00:00-05:00" },
+    { "id": 105, "title": "Staff Accountant", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/105", "location": { "name": "Huntsville, AL" }, "updated_at": "2026-11-01T10:00:00-05:00" },
+    { "id": 106, "title": "Software Engineering Intern (Summer 2027)", "absolute_url": "https://boards.greenhouse.io/exampleavionics/jobs/106", "location": { "name": "Huntsville, AL" }, "updated_at": "2026-11-01T10:00:00-05:00" }
+  ],
+  "meta": { "total": 6 }
+}

@@ -1,0 +1,4 @@
+[
+  { "id": "a1", "text": "AI Platform Engineer", "hostedUrl": "https://jobs.lever.co/examplerobotics/a1", "categories": { "location": "Austin, TX", "team": "Engineering" }, "openingPlain": "Example Robotics builds ground robots for site security.", "descriptionPlain": "You will build the model serving stack.", "additionalPlain": "" },
+  { "id": "a2", "text": "Program Manager", "hostedUrl": "https://jobs.lever.co/examplerobotics/a2", "categories": { "location": "Austin, TX", "team": "Programs" }, "openingPlain": "Example Robotics builds ground robots.", "descriptionPlain": "", "additionalPlain": "" }
+]

@@ -1,0 +1,3 @@
+{ "apiVersion": "1", "jobs": [
+  { "id": "x1", "title": "Full Stack Engineer", "isListed": true, "location": "Remote", "jobUrl": "https://jobs.ashbyhq.com/someoneelse/x1", "descriptionPlain": "Someone Else Inc makes payroll software." }
+] }

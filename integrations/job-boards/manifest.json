@@ -1,0 +1,15 @@
+{
+  "name": "job-boards",
+  "kind": "tool",
+  "description": "Open job posts from public Greenhouse, Lever and Ashby boards, found by guessing the board slug from a company name and website. Flags AI, data, software and integration engineering posts. No key. Misses are cached for 30 days. Never LinkedIn.",
+  "env": [],
+  "skills": ["daily-leads"],
+  "defaults": {
+    "settings": {
+      "min_interval_ms": 1000,
+      "miss_ttl_days": 30,
+      "hit_ttl_hours": 20,
+      "max_slugs": 4
+    }
+  }
+}
