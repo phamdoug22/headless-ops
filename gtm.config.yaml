@@ -25,7 +25,7 @@ schedules:
     cron: "0 7 * * 1-5"   # weekdays at 7:00
     pull: usaspending
     skill: daily-leads
-    input: { top: 15 }
+    input: { top: 15, drafts: 5 }
 
 # Per-integration settings, read by pulls and actions.
 settings:
