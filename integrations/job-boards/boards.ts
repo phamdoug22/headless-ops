@@ -97,9 +97,9 @@ export function slugsFor(company: string, website?: string, max = 4): string[] {
   const full = words(company).filter((w) => !LEGAL.test(w));
   push(full.join(""));
   if (full.length > 1) push(full.join("-"));
+  // The core words alone only when two or more are left. One word ("stealth", "capital") is a slug other companies own.
   const c = core(company);
-  // A single short distinctive word is a slug other companies may own; only guess it when it is long enough to be rare.
-  if (c.length > 1 || (c.length === 1 && c[0]!.length >= 5)) push(c.join(""));
+  if (c.length > 1) push(c.join(""));
   return out.slice(0, max);
 }
 
@@ -117,12 +117,34 @@ export function kindOf(title: string): Kind | null {
   return null;
 }
 
-/** True when every distinctive word of the company name appears in the text. */
+/** The name without legal suffixes, as a phrase: "capital technology group". */
+export function phrase(name: string): string {
+  return words(name)
+    .filter((w) => !LEGAL.test(w))
+    .join(" ");
+}
+
+/**
+ * True when the text names the company: its full name as a phrase, or its distinctive words as a phrase when two or more
+ * are left. A single common word ("stealth", "capital") never counts on its own.
+ */
 export function names(text: string, company: string): boolean {
-  const c = core(company);
   const t = ` ${words(text).join(" ")} `;
-  const all = c.length ? c : words(company).filter((w) => !LEGAL.test(w));
-  return all.length > 0 && all.every((w) => t.includes(` ${w} `));
+  const full = phrase(company);
+  if (full && t.includes(` ${full} `)) return true;
+  const c = core(company);
+  return c.length > 1 && t.includes(` ${c.join(" ")} `);
+}
+
+/** A board's own name is this company: the same name, or one name is the other plus suffix words like "Inc" or "Group". */
+export function sameName(board: string, company: string): boolean {
+  const a = phrase(board);
+  const b = phrase(company);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
+  if (shorter.split(" ").length >= 2 && ` ${longer} `.includes(` ${shorter} `)) return true;
+  return core(company).length >= 2 && core(board).join(" ") === core(company).join(" ");
 }
 
 const lastCall: Partial<Record<Board, number>> = {};
@@ -225,7 +247,7 @@ export async function checkCompany(company: string, website?: string, o: Options
       }
       if (entry.status !== "hit") continue;
       const posts = entry.posts ?? [];
-      const confirmed = entry.name ? names(entry.name, company) || names(company, entry.name) : posts.some((p) => (p.text && names(p.text, company)) || (!!domain && !!p.text?.includes(domain)));
+      const confirmed = entry.name ? sameName(entry.name, company) : posts.some((p) => (p.text && names(p.text, company)) || (!!domain && !!p.text?.includes(domain)));
       out.boards.push({ board, slug, url: BOARD_URL[board](slug), name: entry.name, confirmed, openJobs: posts.length });
       if (!confirmed) continue;
       for (const p of posts) {

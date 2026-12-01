@@ -6,7 +6,7 @@ vi.hoisted(() => {
   process.env.GTM_DATA_DIR = ".test-data/job-boards";
 });
 import { DATA_DIR } from "../../src/env.ts";
-import { checkCompany, hiringLine, kindOf, names, slugsFor } from "./boards.ts";
+import { checkCompany, hiringLine, kindOf, names, sameName, slugsFor } from "./boards.ts";
 import integration from "./index.ts";
 
 const fx = (f: string) => readFileSync(resolve(import.meta.dirname, "fixtures", f), "utf8");
@@ -39,7 +39,9 @@ afterEach(() => vi.unstubAllGlobals());
 describe("job-boards slugs and titles", () => {
   it("guesses slugs from the website and the name, most specific first", () => {
     expect(slugsFor("EXAMPLE AVIONICS INC", "https://www.exampleav.com/about")).toEqual(["exampleav", "exampleavionics", "example-avionics"]);
-    expect(slugsFor("Toyon Research Corporation")).toEqual(["toyonresearch", "toyon-research", "toyon"]);
+    expect(slugsFor("Toyon Research Corporation")).toEqual(["toyonresearch", "toyon-research"]);
+    // One distinctive word is never guessed on its own: "stealth" and "capital" belong to other companies.
+    expect(slugsFor("STEALTH SOLUTIONS INC")).toEqual(["stealthsolutions", "stealth-solutions"]);
     // A short generic-looking core word is not guessed on its own.
     expect(slugsFor("Ace Systems LLC")).toEqual(["acesystems", "ace-systems"]);
   });
@@ -58,6 +60,14 @@ describe("job-boards slugs and titles", () => {
   it("matches a board to a company by its distinctive words", () => {
     expect(names("Example Avionics", "EXAMPLE AVIONICS INC")).toBe(true);
     expect(names("Someone Else Inc makes payroll software.", "EXAMPLE AVIONICS INC")).toBe(false);
+    // Real false positives from the first live run: one common word is not a match.
+    expect(names("We are a startup in stealth building agents.", "STEALTH SOLUTIONS INC")).toBe(false);
+    expect(names("Backed by top venture capital firms.", "CAPITAL TECHNOLOGY GROUP LLC")).toBe(false);
+    expect(names("Capital Technology Group is hiring.", "CAPITAL TECHNOLOGY GROUP LLC")).toBe(true);
+    expect(sameName("Advanced Space", "ADVANCED SPACE LLC")).toBe(true);
+    expect(sameName("Toyon Research Corporation", "TOYON RESEARCH CORP")).toBe(true);
+    expect(sameName("S.H.I.E.L.D.", "SHIELD AI")).toBe(false);
+    expect(sameName("Stealth", "STEALTH SOLUTIONS INC")).toBe(false);
   });
 });
 
