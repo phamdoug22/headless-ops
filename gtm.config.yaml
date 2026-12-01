@@ -13,6 +13,7 @@ integrations:
   - usaspending      # free public API, no key
   - slack            # morning digest and alerts. SLACK_BOT_TOKEN, SLACK_CHANNEL
   - apollo           # finds the right person and email at each lead. APOLLO_API_KEY
+  - attio            # CRM: every lead and draft lands as a company and person. ATTIO_API_KEY
 
 # Event -> skill. The skill reads the signal from its payload file.
 on:
