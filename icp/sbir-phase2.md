@@ -39,9 +39,13 @@ In the site's words. Use these lines, not new claims.
 - "I've never filed one." "That's who we built this for. We walk you through what to send, set up your fringe, overhead and G&A pools, and explain every choice before you sign."
 - NASA and Space Force awards: "Same rules, same filing."
 - Free rate check: "Your true rates, and what you owe or are owed."
-- Fixed price, "quoted in writing before we start." "If DCAA finds it inadequate, we fix it free."
+- Fixed price, "quoted in writing before we start."
 - "We prepare the filing, and your company signs and submits it. We don't audit or give an opinion on your books." We are not a CPA firm.
 - "We never ask for passwords, files are encrypted, and we'll sign your NDA before you send anything."
+
+## Not promised
+
+No free-fix guarantee. The site does not offer one (GUARANTEE is off in apps/web) until it is in the Terms. Never imply a CPA, an audit or certification.
 
 ## Proof
 

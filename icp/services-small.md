@@ -35,11 +35,15 @@ In the site's words. Use these lines, not new claims.
 - "We work out your overhead rates and file your incurred cost submission."
 - "I'm already late." "We file overdue submissions too. We start with the oldest year, and you can tell your contracting officer it's in progress."
 - "What if my rates were off?" The free rate check shows "what you owe or are owed" before you file.
-- Fixed price, "quoted in writing before we start." "If DCAA finds it inadequate, we fix it free."
+- Fixed price, "quoted in writing before we start."
 - "A trial balance, general ledger detail and labor hours by contract for the fiscal year. Exports from QuickBooks, Unanet or your payroll system are fine."
 - Not a CPA firm. We prepare it; the company signs and submits. No passwords, encrypted files, NDA on request.
 
 Note: T&M and labor-hour contracts only bring an incurred cost submission when they carry FAR 52.216-7 or cost-type line items. Ask before assuming.
+
+## Not promised
+
+No free-fix guarantee. The site does not offer one (GUARANTEE is off in apps/web) until it is in the Terms. Never imply a CPA, an audit or certification.
 
 ## Proof
 

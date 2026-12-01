@@ -36,9 +36,13 @@ In the site's words. Use these lines, not new claims.
 - "Small companies with cost-plus, cost-reimbursable or T&M work, as a prime or a sub. If your contract has FAR 52.216-7 in it, you file one every year." Calendar-year FY2026 is due June 30, 2027.
 - "I've never filed one." "That's who we built this for."
 - Free rate check: "Your true rates, and what you owe or are owed."
-- Fixed price, "quoted in writing before we start." "If DCAA finds it inadequate, we fix it free."
+- Fixed price, "quoted in writing before we start."
 - We also set provisional billing rates and do year-end true-ups.
 - Not a CPA firm. We prepare it; the company signs and submits. No passwords, encrypted files, NDA on request.
+
+## Not promised
+
+No free-fix guarantee. The site does not offer one (GUARANTEE is off in apps/web) until it is in the Terms. Never imply a CPA, an audit or certification.
 
 ## Proof
 

@@ -30,11 +30,15 @@ Partners, not buyers. A small CPA firm or a solo ex-DCAA auditor who turns away 
 Plain words. Use the site's lines on what we do, then the partner angle.
 
 - "We work out your overhead rates and file your incurred cost submission." For a partner: we prepare the ICE workbook and schedules, you review.
-- Fixed price per filing, "quoted in writing before we start." "If DCAA finds it inadequate, we fix it free."
+- Fixed price per filing, "quoted in writing before we start."
 - We don't audit or give opinions. That stays with you.
 - No passwords, encrypted files, NDA on request.
 
 This card is an experiment. Talk to a few before any outreach at scale.
+
+## Not promised
+
+No free-fix guarantee. The site does not offer one (GUARANTEE is off in apps/web) until it is in the Terms. Never imply a CPA, an audit or certification.
 
 ## Proof
 

@@ -45,9 +45,12 @@ Plain words. Use these lines, not new claims.
 - "Behind on filings? We catch you up, oldest year first, and you can tell your contracting officer it's in progress."
 - "We work out your overhead rates and file your incurred cost submission."
 - Fixed price, "quoted in writing before we start."
-- "If DCAA sends it back, we fix it free."
 - "We prepare the filing, and your company signs and submits it." We are not a CPA firm. We don't audit or give an opinion on your books.
 - "We never ask for passwords, files are encrypted, and we'll sign your NDA before you send anything."
+
+## Not promised
+
+No free-fix guarantee. The site does not offer one (GUARANTEE is off in apps/web) until it is in the Terms. Never imply a CPA, an audit or certification.
 
 ## Proof
 
