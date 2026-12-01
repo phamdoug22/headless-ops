@@ -139,15 +139,35 @@ export async function signedAwards(code: string, start: string, end: string, max
 }
 
 async function searchAwards(code: string, start: string, end: string, maxPages: number, minAmount: number, dateType: string, sort: string): Promise<Award[]> {
+  return search({ contract_pricing_type_codes: [code] }, code, start, end, maxPages, minAmount, 0, dateType, sort);
+}
+
+/** New contract awards to small businesses in these NAICS codes (2, 4 or 6 digits), any pricing, biggest first. */
+export async function naicsAwards(naics: string[], start: string, end: string, maxPages: number, minAmount = 0, maxAmount = 0): Promise<Award[]> {
+  return search({ naics_codes: { require: naics } }, "", start, end, maxPages, minAmount, maxAmount, "new_awards_only", "Award Amount");
+}
+
+async function search(
+  extra: Record<string, unknown>,
+  pricing: string,
+  start: string,
+  end: string,
+  maxPages: number,
+  minAmount: number,
+  maxAmount: number,
+  dateType: string,
+  sort: string,
+): Promise<Award[]> {
   const out: Award[] = [];
+  const amounts = minAmount > 0 || maxAmount > 0 ? { award_amounts: [{ ...(minAmount > 0 ? { lower_bound: minAmount } : {}), ...(maxAmount > 0 ? { upper_bound: maxAmount } : {}) }] } : {};
   for (let page = 1; page <= maxPages; page++) {
     const res = await post<{ results: Array<Record<string, unknown>>; page_metadata?: { hasNext?: boolean } }>("/search/spending_by_award/", {
       filters: {
         award_type_codes: CONTRACT_TYPES,
         time_period: [{ start_date: start, end_date: end, date_type: dateType }],
         recipient_type_names: ["small_business"],
-        contract_pricing_type_codes: [code],
-        ...(minAmount > 0 ? { award_amounts: [{ lower_bound: minAmount }] } : {}),
+        ...extra,
+        ...amounts,
       },
       fields: FIELDS,
       limit: 100,
@@ -155,10 +175,42 @@ async function searchAwards(code: string, start: string, end: string, maxPages: 
       sort,
       order: "desc",
     });
-    out.push(...res.results.map((r) => toAward(r, code)));
+    out.push(...res.results.map((r) => toAward(r, pricing)));
     if (!res.page_metadata?.hasNext) break;
   }
   return out;
+}
+
+/** Contract obligations for this UEI by federal fiscal quarter, oldest first. FY Q1 is October to December. */
+export async function obligationsByQuarter(uei: string, start: string, end: string): Promise<Array<{ fy: number; q: number; amount: number }>> {
+  const res = await post<{ results: Array<{ aggregated_amount?: number; time_period?: { fiscal_year?: string; quarter?: string } }> }>("/search/spending_over_time/", {
+    group: "quarter",
+    filters: { recipient_search_text: [uei], award_type_codes: CONTRACT_TYPES, time_period: [{ start_date: start, end_date: end }] },
+  });
+  return res.results
+    .map((r) => ({ fy: Number(r.time_period?.fiscal_year), q: Number(r.time_period?.quarter), amount: Number(r.aggregated_amount ?? 0) }))
+    .filter((r) => r.fy && r.q)
+    .sort((a, b) => a.fy - b.fy || a.q - b.q);
+}
+
+/** The federal fiscal quarter a day falls in. */
+export function fiscalQuarter(day: Date): { fy: number; q: number } {
+  const m = day.getUTCMonth();
+  const y = day.getUTCFullYear();
+  return m >= 9 ? { fy: y + 1, q: 1 } : { fy: y, q: Math.floor(m / 3) + 2 };
+}
+
+/** First day of a fiscal quarter, as YYYY-MM-DD. */
+export function quarterStart(fy: number, q: number): string {
+  const month = (q - 1) * 3 + 9; // 0-based: Q1 starts in October of the year before
+  const year = month >= 12 ? fy : fy - 1;
+  return `${year}-${String((month % 12) + 1).padStart(2, "0")}-01`;
+}
+
+/** Add `n` quarters to a fiscal quarter (n may be negative). */
+export function shiftQuarter(fy: number, q: number, n: number): { fy: number; q: number } {
+  const i = fy * 4 + (q - 1) + n;
+  return { fy: Math.floor(i / 4), q: (i % 4) + 1 };
 }
 
 /** The recipient's parent UEIs from its USAspending profile. A UEI other than its own means it belongs to a larger family of companies. */
