@@ -104,7 +104,7 @@ The server applies the writes and keeps the drafts. Skills read tools with `pnpm
 
 ## ICP cards
 
-`icp/*.md` holds one card per segment: TOML frontmatter for the machine (fit, titles, sender) and prose for Claude (pitch, proof, signals, disqualifiers). Skills read every card to judge fit and to draft. Start from any card in `icp/` (for example `icp/sbir-phase2.md`).
+`icp/*.md` holds one card per segment: TOML frontmatter for the machine (fit, titles, sender) and prose for Claude (pitch, proof, signals, disqualifiers). Skills read every card to judge fit and to draft. Start from any card in `icp/` (for example `icp/defense-ai-engineering.md`). Retired cards live in `icp/archive/`, which no skill reads.
 
 ## Claude auth and cost
 

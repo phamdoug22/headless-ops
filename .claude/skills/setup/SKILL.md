@@ -25,7 +25,7 @@ A good first set: `slack` (so they see results) plus one signal they can fire to
 
 Ask: "Name three customers who were easy to close and are happy." Then for each: what they do, size, who signed, why they bought.
 
-From the answers write `icp/<slug>.md` using `icp/sbir-phase2.md` as the shape. Fill the TOML `[fit]` block from the pattern across the three. Write `## Pitch` in the founder's own words from this conversation. Leave `## Proof` with only claims they said out loud and agreed are true. Show the card and ask for one correction.
+From the answers write `icp/<slug>.md` using `icp/defense-ai-engineering.md` as the shape. Fill the TOML `[fit]` block from the pattern across the three. Write `## Pitch` in the founder's own words from this conversation. Leave `## Proof` with only claims they said out loud and agreed are true. Show the card and ask for one correction.
 
 Replace an existing card only if they ask.
 
