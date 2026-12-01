@@ -16,7 +16,7 @@ reject_titles = ["intern", "student", "staff accountant"]
 name  = "Douglas Pham"
 email = "douglas@tentrus.com"
 intro = "I'm Douglas. I used to work at the CIA, and now I run Tentrus."
-signature = "Douglas Pham\nFounder, Tentrus\ntentrus.com"
+signature = "Douglas Pham\nFounder, tentrus.com"
 +++
 
 # Small govcon CPA firms and ex-DCAA consultants

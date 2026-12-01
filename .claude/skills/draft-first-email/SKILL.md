@@ -22,16 +22,18 @@ No email address and no name plus domain: complete with `summary: "skipped: no r
 ## 3. Write
 
 Rules:
-- Under 100 words, intro and signature included. One idea. One ask.
-- First line is about them: the signal (they signed up, they starred the repo, they visited pricing) or the one true fact you found. No flattery.
-- Second part: what we do for people like them, in the card's words.
-- Ask: a yes/no question or a 15-minute call. No calendar links unless the card gives one.
-- Plain text. No bullet points, no bold, no em dashes, no "I hope this finds you well".
+- Order, each its own short paragraph with a blank line between: greeting, the card's `[sender] intro` word for word, one sentence on the signal, the clause question with its honest stake, one sentence on the offer, a yes/no close, then "Thanks," and the card's `[sender] signature` word for word.
+- Never add to the intro: no department, role, clearance or agency connection.
+- Name their contract the way the owner would say it out loud: agency plus plain work, 15 words or fewer. No contract-type jargon (T&M, labor-hour, IDIQ) and no long scope strings copied from the award.
+- Labor-hour and T&M awards may not need a filing. Never say they must file. Ask whether FAR 52.216-7 is in their contract, then say what it means if it is. The honest stake: a late filing can hold up final payments. Nothing scarier.
+- Say "incurred cost submission" once, then "that filing" or "it". Never say "first" unless you know they have never filed. Use "I", not "we".
+- Close with an easy yes/no, like "Is the clause in yours? A yes or no is plenty." No call ask in a first email; offer a call only after they reply.
+- Generic inbox (info@, contact@): greet "Hi <Company> team," and end the ask with "If this should go to someone else, could you pass it along?" If you know the person but only have a shared inbox, put their first name in the subject.
+- Banned: "Quick question", "15-minute call", "landed", "picked up", "I wanted to reach out", "hope this finds you well", verb-less tagline fragments, em dashes, bullets, bold, links.
+- Under 100 words including the sign-off. The first line after the intro must not repeat the subject.
 - Never invent a customer, a metric or a quote. Use only the card's `## Proof`.
-- After the first line, add the card's `[sender] intro` as its own short line, word for word. Never add to it: no department, role, clearance or agency connection.
-- Sign off with the card's `[sender] signature`, word for word.
 
-Subject: under 6 words, lower-case is fine, no clickbait.
+Subject: under 8 words, names their company or contract, plain, no clickbait. Example: "Tech2i's CMS contract, one clause to check".
 
 ## 4. Complete
 
