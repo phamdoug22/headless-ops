@@ -40,9 +40,14 @@ export async function applyCompletion(jobId: string, body: Completion): Promise<
   const draftIds = (body.drafts ?? []).map((d) => saveDraft(jobId, d).id);
   if (getIntegration("gmail")) {
     const { queueFirstEmail } = await import("./outbox.ts");
-    const input = getJob(jobId)?.input ?? {};
+    const job = getJob(jobId);
+    const input = job?.input ?? {};
     for (const d of body.drafts ?? []) {
-      if (d.kind !== "email" || !d.to) continue;
+      if (job?.skill !== "draft-first-email" || d.kind !== "email" || !d.to) continue;
+      if (!recipientMatchesLead(d.to, input)) {
+        console.warn(`[outbox] refused ${d.to}: not the lead's email or domain`);
+        continue;
+      }
       await queueFirstEmail({
         to: d.to, subject: d.subject ?? "", body: d.body,
         company: typeof input.company === "string" ? input.company : undefined,
@@ -51,6 +56,19 @@ export async function applyCompletion(jobId: string, body: Completion): Promise<
     }
   }
   return { writes, draftIds };
+}
+
+/**
+ * The drafter reads web pages, so a page could try to steer it to another inbox.
+ * Only the email the job was given, or an address at the lead's own domain, may go to the outbox.
+ */
+export function recipientMatchesLead(to: string, input: Record<string, unknown>): boolean {
+  const addr = to.trim().toLowerCase();
+  const given = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
+  if (given && addr === given) return true;
+  const domain = typeof input.domain === "string" ? input.domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0] : "";
+  const at = addr.split("@")[1] ?? "";
+  return !!domain && (at === domain || at.endsWith(`.${domain}`));
 }
 
 export function parseCompletion(body: unknown): Completion {

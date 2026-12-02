@@ -43,3 +43,14 @@ describe("outbox", () => {
     expect(lastCutoff(late)).toEqual(new Date(2026, 11, 2, 21, 0));
   });
 });
+
+import { recipientMatchesLead } from "../src/writes.ts";
+describe("recipient binding", () => {
+  it("allows the lead's own email or domain only", () => {
+    expect(recipientMatchesLead("par@tech2i.net", { domain: "https://www.tech2i.net/about" })).toBe(true);
+    expect(recipientMatchesLead("info@mpik9.com", { email: "info@mpik9.com" })).toBe(true);
+    expect(recipientMatchesLead("attacker@evil.com", { domain: "tech2i.net" })).toBe(false);
+    expect(recipientMatchesLead("x@tech2i.net.evil.com", { domain: "tech2i.net" })).toBe(false);
+    expect(recipientMatchesLead("someone@gmail.com", { domain: "tech2i.net" })).toBe(false);
+  });
+});

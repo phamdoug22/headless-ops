@@ -101,14 +101,7 @@ export async function getThread(threadId: string): Promise<ThreadMessage[]> {
   });
 }
 
-const integration: Integration = {
-  actions: {
-    /** { to, subject, body }. Goes through the outbox so caps, checks and the footer apply. */
-    async "create-draft"(input) {
-      const { queueFirstEmail } = await import("../../src/outbox.ts");
-      return queueFirstEmail({ to: String(input.to ?? ""), subject: String(input.subject ?? ""), body: String(input.body ?? "") });
-    },
-  },
-};
+/** No actions on purpose: a completion's `writes` can never email anyone. Only the outbox sends. */
+const integration: Integration = { actions: {} };
 
 export default integration;
