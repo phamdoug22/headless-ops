@@ -14,6 +14,7 @@ integrations:
   - slack            # morning digest and alerts. SLACK_BOT_TOKEN, SLACK_CHANNEL
   - apollo           # finds the right person and email at each lead. APOLLO_API_KEY
   - attio            # CRM: every lead and draft lands as a company and person. ATTIO_API_KEY
+  - gmail            # outbox: drafts land in Gmail, go out next weekday 8am unless deleted. GMAIL_*
 
 # Event -> skill. The skill reads the signal from its payload file.
 on:
@@ -27,10 +28,26 @@ schedules:
     cron: "0 7 * * 1-5"   # weekdays at 7:00
     pull: usaspending
     skill: daily-leads
-    input: { top: 15, held_top: 10 }
+    input: { top: 15, held_top: 10, draft_top: 5 }
+  # The outbox. Drafts made before 9pm go out the next weekday from 8am, one every 3 minutes.
+  # Delete a draft in Gmail to skip it. `pnpm gtm outbox pause` stops everything.
+  - name: outbox-send
+    cron: "*/3 8-9 * * 1-5"
+    task: outbox-send
+  - name: outbox-followups   # catch replies, draft day-4 bumps and last notes
+    cron: "0 12 * * 1-5"
+    task: outbox-followups
+  - name: outbox-heads-up    # Slack: what goes out tomorrow, while there is time to delete
+    cron: "0 21 * * 0-4"
+    task: outbox-heads-up
 
 # Per-integration settings, read by pulls and actions.
 settings:
+  outbox:
+    daily_cap: 5          # new first emails a day. Raise to 10 after two clean weeks on a new mailbox
+    cutoff_hour: 21       # drafts made before this hour go out the next weekday morning
+    bump_after_days: 3    # one-line bump this many days after the first email
+    final_after_days: 6   # last note this many days after the bump
   usaspending:
     # DoD contract data reaches USAspending about 90 days late, so the window is wider than the
     # 120 days we call "new". The seen-list in data/state/usaspending.json keeps repeats out.

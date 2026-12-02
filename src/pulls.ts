@@ -3,6 +3,7 @@ import type { Config } from "./config.ts";
 import { DATA_DIR } from "./env.ts";
 import { getIntegration } from "./integrations.ts";
 import { readJson, writeJson } from "./persist.ts";
+import { TASKS } from "./outbox.ts";
 import { enqueue } from "./queue.ts";
 import { recordSignal, routeFor } from "./signals.ts";
 import type { Signal } from "./types.ts";
@@ -42,4 +43,10 @@ export async function runSchedule(cfg: Config, name: string): Promise<void> {
   if (!s) throw new Error(`no schedule "${name}"`);
   if (s.pull) await runPull(cfg, s.pull);
   if (s.skill) enqueue(s.skill, { schedule: s.name, ...(s.input ?? {}) });
+  if (s.task) {
+    const task = TASKS[s.task];
+    if (!task) throw new Error(`schedule "${s.name}" names unknown task "${s.task}"`);
+    const out = await task();
+    if (out !== "nothing due" && out !== 0) console.log(`[task ${s.task}] ${JSON.stringify(out)}`);
+  }
 }

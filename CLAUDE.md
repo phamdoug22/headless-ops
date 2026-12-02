@@ -31,7 +31,7 @@ A pnpm gtm doctor|list|add|tool|run|pull|webhook|jobs that exits without posting
 - TypeScript, Node 20+, pnpm, Hono, vitest. Few dependencies. Small files, one job each.
 - Comments only where they pnpm gtm doctor|list|add|tool|run|pull|webhook|jobs something. No ticket numbers.
 - Writes to the outside world go through integration actions, never from skills directly. Headless pnpm gtm doctor|list|add|tool|run|pull|webhook|jobss have no MCP OAuth session; adapters use API keys.
-- Nothing sends email. `draft-first-email` produces a draft; a person sends it.
+- Only the outbox (`src/outbox.ts`) sends email. Drafts land in Gmail; whatever the human has not deleted by 9pm goes out the next weekday from 8am, capped per day, with a mailing-address footer. Skills never send.
 - Every pnpm gtm doctor|list|add|tool|run|pull|webhook|jobs verifies. Fail closed when a secret is unset.
 - Event names are `<source>.<thing>.<verb>`.
 - Prose: short sentences, active voice.

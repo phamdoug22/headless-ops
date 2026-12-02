@@ -16,7 +16,9 @@ const USAGE = `usage:
   gtm run <skill> [json]                   queue a skill run on the local server
   gtm pull <integration>                   run a pull now on the local server
   gtm webhook <source> [fixture]           replay a recorded fixture at the local server
-  gtm jobs [n]                             the last n jobs on the local server (default 20)`;
+  gtm jobs [n]                             the last n jobs on the local server (default 20)
+  gtm gmail-auth                           sign in to the sending mailbox once; saves GMAIL_REFRESH_TOKEN to .env
+  gtm outbox [status|pause|resume|heads-up|followups|send]   see or steer the email outbox`;
 
 loadEnv();
 const [cmd, ...args] = process.argv.slice(2);
@@ -45,6 +47,12 @@ try {
       break;
     case "jobs":
       await jobs(Number(args[0] ?? 20));
+      break;
+    case "gmail-auth":
+      await gmailAuth();
+      break;
+    case "outbox":
+      await outbox(args[0] ?? "status");
       break;
     default:
       console.log(USAGE);
@@ -221,4 +229,62 @@ async function doctor(): Promise<number> {
   else console.log("--  ADMIN_TOKEN empty: fine on a laptop, set it before you open a tunnel");
   console.log(problems ? `${problems} problem(s)` : "all good");
   return problems ? 1 : 0;
+}
+
+async function outbox(sub: string): Promise<void> {
+  const cfg = loadConfig();
+  configureWrites(cfg.settings);
+  await loadIntegrations(cfg.integrations.filter((n) => n === "gmail" || n === "slack"));
+  const o = await import("./outbox.ts");
+  o.configureOutbox(cfg.settings.outbox);
+  if (sub === "pause" || sub === "resume") {
+    o.setPaused(sub === "pause");
+    console.log(sub === "pause" ? "outbox paused: nothing sends until you resume" : "outbox running");
+    return;
+  }
+  if (sub === "heads-up") return void console.log(await o.headsUp());
+  if (sub === "followups") return void console.log(await o.followupTick());
+  if (sub === "send") return void console.log(await o.sendTick());
+  const st = o.status();
+  console.log(`${st.paused ? "PAUSED" : "running"}  ${JSON.stringify(st.counts)}`);
+  for (const i of st.items.slice(-20)) console.log(`${i.createdAt.slice(0, 16).replace("T", " ")}  ${i.kind.padEnd(5)} ${i.status.padEnd(8)} ${i.to}  ${i.subject}`);
+}
+
+/** Loopback OAuth for the sending mailbox. The refresh token goes straight into .env and is never printed. */
+async function gmailAuth(): Promise<void> {
+  const { createServer } = await import("node:http");
+  const clientId = env("GMAIL_CLIENT_ID");
+  const clientSecret = env("GMAIL_CLIENT_SECRET");
+  if (!clientId || !clientSecret) throw new Error("set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env first");
+  const server = createServer();
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+  const port = (server.address() as { port: number }).port;
+  const redirect = `http://127.0.0.1:${port}`;
+  const url = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
+    client_id: clientId, redirect_uri: redirect, response_type: "code", access_type: "offline", prompt: "consent",
+    scope: "https://www.googleapis.com/auth/gmail.modify", login_hint: env("GMAIL_SENDER") ?? "",
+  })}`;
+  console.log("Opening the Google sign-in page. Sign in as the sending mailbox and allow access.");
+  execFile("open", [url]);
+  const code = await new Promise<string>((done, fail) => {
+    server.on("request", (req, res) => {
+      const q = new URL(req.url ?? "/", redirect).searchParams;
+      res.end(q.get("code") ? "Signed in. You can close this tab." : "Sign-in failed. Check the terminal.");
+      if (q.get("code")) done(q.get("code")!);
+      else fail(new Error(q.get("error") ?? "no code"));
+    });
+  });
+  server.close();
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ code, client_id: clientId, client_secret: clientSecret, redirect_uri: redirect, grant_type: "authorization_code" }),
+  });
+  const json = (await res.json()) as { refresh_token?: string; error?: string };
+  if (!json.refresh_token) throw new Error(`no refresh token: ${json.error ?? res.status}`);
+  const path = resolve(ROOT, ".env");
+  const text = existsSync(path) ? readFileSync(path, "utf8") : "";
+  const line = `GMAIL_REFRESH_TOKEN=${json.refresh_token}`;
+  writeFileSync(path, /^GMAIL_REFRESH_TOKEN=.*$/m.test(text) ? text.replace(/^GMAIL_REFRESH_TOKEN=.*$/m, line) : `${text.replace(/\n?$/, "\n")}${line}\n`);
+  console.log("Saved GMAIL_REFRESH_TOKEN to .env. Restart the server to load it.");
 }

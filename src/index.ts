@@ -6,6 +6,7 @@ import { loadIntegrations } from "./integrations.ts";
 import { recoverJobs } from "./jobs.ts";
 import { startCron } from "./cron.ts";
 import { runSchedule } from "./pulls.ts";
+import { configureOutbox } from "./outbox.ts";
 import { configureQueue } from "./queue.ts";
 import { killAll } from "./runner.ts";
 import { createApp } from "./server.ts";
@@ -15,6 +16,7 @@ loadEnv();
 const cfg = loadConfig();
 configureQueue(cfg);
 configureWrites(cfg.settings);
+configureOutbox(cfg.settings.outbox);
 
 const integrations = await loadIntegrations(cfg.integrations);
 if (!process.env.ADMIN_TOKEN) console.warn("ADMIN_TOKEN is empty: the dashboard and admin routes are open to anyone who reaches the port. Set it before you open a tunnel.");

@@ -34,7 +34,7 @@ settings:
   });
 
   it("rejects a schedule with neither pull nor skill, or a bad cron", () => {
-    expect(() => parseConfig('schedules: [{ name: x, cron: "* * * * *" }]')).toThrow(/pull or a skill/);
+    expect(() => parseConfig('schedules: [{ name: x, cron: "* * * * *" }]')).toThrow(/a pull, a skill or a task/);
     expect(() => parseConfig('schedules: [{ name: x, cron: "* *", skill: s }]')).toThrow(/bad cron/);
   });
 });

@@ -9,6 +9,8 @@ export interface Schedule {
   cron: string;
   pull?: string;
   skill?: string;
+  /** A built-in task, for example outbox-send. */
+  task?: string;
   input?: Record<string, unknown>;
 }
 
@@ -67,7 +69,7 @@ function validate(cfg: Config): void {
     if (!names.has(source)) throw new Error(`on: "${event}" names integration "${source}", which is not enabled`);
   }
   for (const s of cfg.schedules) {
-    if (!s.pull && !s.skill) throw new Error(`schedule "${s.name}" needs a pull or a skill`);
+    if (!s.pull && !s.skill && !s.task) throw new Error(`schedule "${s.name}" needs a pull, a skill or a task`);
     if (s.pull && !names.has(s.pull)) throw new Error(`schedule "${s.name}" pulls "${s.pull}", which is not enabled`);
     try {
       parseCron(s.cron);
@@ -108,6 +110,7 @@ function asSchedules(v: unknown): Schedule[] {
       cron: o.cron,
       pull: typeof o.pull === "string" ? o.pull : undefined,
       skill: typeof o.skill === "string" ? o.skill : undefined,
+      task: typeof o.task === "string" ? o.task : undefined,
       input: o.input ? asObject(o.input, `schedules[${i}].input`) : undefined,
     };
   });

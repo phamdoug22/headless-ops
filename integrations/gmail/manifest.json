@@ -1,0 +1,14 @@
+{
+  "name": "gmail",
+  "kind": "write",
+  "description": "Creates Gmail drafts in the sender's mailbox. The outbox sends them the next morning unless a human deletes them first.",
+  "env": [
+    { "name": "GMAIL_CLIENT_ID", "required": true, "about": "OAuth client ID (Desktop app) from Google Cloud, in the same Workspace as the sender." },
+    { "name": "GMAIL_CLIENT_SECRET", "required": true, "about": "OAuth client secret for that client." },
+    { "name": "GMAIL_REFRESH_TOKEN", "required": true, "about": "Written by `pnpm gtm gmail-auth`. Never paste it anywhere else." },
+    { "name": "GMAIL_SENDER", "required": true, "about": "The mailbox that sends, for example douglas@tentrus.com." },
+    { "name": "GMAIL_SENDER_NAME", "required": false, "about": "Display name on the From line. Default: Douglas Pham." },
+    { "name": "OUTBOX_POSTAL_ADDRESS", "required": false, "about": "Mailing address for the footer (CAN-SPAM). Nothing sends until it is set." }
+  ],
+  "skills": []
+}

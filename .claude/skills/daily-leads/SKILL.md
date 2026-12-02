@@ -93,6 +93,16 @@ pnpm -s gtm tool usaspending write-digest '{"file":"data/tmp/daily-leads.json"}'
 
 Copy rules for every cell: short, plain, everyday words. No em dashes. No middle dots. Do not name any of our vendors or tools. Use `HQ` as "City, ST" from the site or from `location`.
 
+## 5b. Hand the best rows to the drafter
+
+`input.draft_top` (default 5, 0 skips this) is how many emails to start today. Take A rows first, then B, across both lenses. Skip any row with no decision maker and no public email. For each, queue one draft:
+
+```bash
+pnpm -s gtm run draft-first-email '{"name":"<Decision maker>","company":"<Company>","domain":"<website domain>","email":"<public email if any>","context":"<Hook for outreach>","card":"<ICP card>","linkedin":"<Find on LinkedIn>"}'
+```
+
+The drafter finds the email, writes it and the outbox puts it in Gmail drafts. It goes out the next weekday at 8am unless the human deletes it. You never send anything yourself.
+
 ## 6. Complete
 
 One POST, then stop.
@@ -107,6 +117,4 @@ Then reply with that one line.
 
 ## Later steps (not here yet)
 
-- Drafting: `data/digests/<date>.json` rows feed `/draft-first-email`, one draft per A row, stored at `/drafts` for review.
-- Gmail drafts: a `gmail` write integration would turn an approved draft into a Gmail draft. Never a send.
 - Follow-ups and sheet sync: read `Status` and `Last touch` from the same rows.

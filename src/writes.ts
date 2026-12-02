@@ -1,5 +1,6 @@
 import { saveDraft } from "./drafts.ts";
 import { getIntegration, notEnabledReason } from "./integrations.ts";
+import { getJob } from "./jobs.ts";
 import type { Completion, Settings, WriteRequest, WriteResult } from "./types.ts";
 
 let settings: Record<string, Settings> = {};
@@ -37,6 +38,18 @@ export async function applyWrites(writes: WriteRequest[]): Promise<WriteResult[]
 export async function applyCompletion(jobId: string, body: Completion): Promise<{ writes: WriteResult[]; draftIds: string[] }> {
   const writes = await applyWrites(body.writes ?? []);
   const draftIds = (body.drafts ?? []).map((d) => saveDraft(jobId, d).id);
+  if (getIntegration("gmail")) {
+    const { queueFirstEmail } = await import("./outbox.ts");
+    const input = getJob(jobId)?.input ?? {};
+    for (const d of body.drafts ?? []) {
+      if (d.kind !== "email" || !d.to) continue;
+      await queueFirstEmail({
+        to: d.to, subject: d.subject ?? "", body: d.body,
+        company: typeof input.company === "string" ? input.company : undefined,
+        linkedin: typeof input.linkedin === "string" ? input.linkedin : undefined,
+      }).catch((err) => console.warn(`[outbox] ${err instanceof Error ? err.message : err}`));
+    }
+  }
   return { writes, draftIds };
 }
 

@@ -5,7 +5,7 @@ description: Draft one first email to one person for a human to review. Never se
 
 # draft-first-email
 
-You write one email. A human reads it on the dashboard (`/drafts`) and decides. Nothing here sends.
+You write one email. With the gmail integration on, the outbox puts it in Gmail drafts, the human gets until 9pm to edit or delete it, and it goes out the next weekday morning. So write as if it will send as is. The outbox adds the mailing address and the "reply no thanks" line itself; never add them. It also refuses any draft that breaks the rules below, so a broken draft wastes the lead.
 
 ## 1. Read the payload
 
