@@ -52,5 +52,8 @@ describe("recipient binding", () => {
     expect(recipientMatchesLead("attacker@evil.com", { domain: "tech2i.net" })).toBe(false);
     expect(recipientMatchesLead("x@tech2i.net.evil.com", { domain: "tech2i.net" })).toBe(false);
     expect(recipientMatchesLead("someone@gmail.com", { domain: "tech2i.net" })).toBe(false);
+    expect(recipientMatchesLead("anyone@gmail.com", { domain: "gmail.com" })).toBe(false);
+    expect(recipientMatchesLead("x@foo.wixsite.com", { domain: "foo.wixsite.com" })).toBe(false);
+    expect(recipientMatchesLead("owner@gmail.com", { email: "owner@gmail.com", domain: "gmail.com" })).toBe(true);
   });
 });

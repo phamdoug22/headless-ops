@@ -62,13 +62,18 @@ export async function applyCompletion(jobId: string, body: Completion): Promise<
  * The drafter reads web pages, so a page could try to steer it to another inbox.
  * Only the email the job was given, or an address at the lead's own domain, may go to the outbox.
  */
+const SHARED = /^(gmail|googlemail|yahoo|ymail|outlook|hotmail|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|zoho|yandex|fastmail|hey)\.[a-z.]+$|(^|\.)(wixsite|squarespace|godaddysites|weebly|wordpress|blogspot|github|vercel|netlify|webflow|carrd|sites\.google)\.(com|io|app|co|site)$/;
+
 export function recipientMatchesLead(to: string, input: Record<string, unknown>): boolean {
   const addr = to.trim().toLowerCase();
   const given = typeof input.email === "string" ? input.email.trim().toLowerCase() : "";
   if (given && addr === given) return true;
-  const domain = typeof input.domain === "string" ? input.domain.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0] : "";
+  const raw = typeof input.domain === "string" ? input.domain.trim().toLowerCase() : "";
+  const domain = raw.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#:]/)[0] ?? "";
+  // Domain matching only for a real company hostname, never a free-mail or shared-hosting one.
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domain) || SHARED.test(domain)) return false;
   const at = addr.split("@")[1] ?? "";
-  return !!domain && (at === domain || at.endsWith(`.${domain}`));
+  return at === domain || at.endsWith(`.${domain}`);
 }
 
 export function parseCompletion(body: unknown): Completion {
