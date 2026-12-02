@@ -23,7 +23,8 @@ No email address and no name plus domain: complete with `summary: "skipped: no r
 
 Rules:
 - Order, each its own short paragraph with a blank line between: greeting, the card's `[sender] intro` word for word, one sentence on the signal, the clause question with its honest stake, one sentence on the offer, a yes/no close, then "Thanks," and the card's `[sender] signature` word for word.
-- Never add to the intro: no department, role, clearance or agency connection.
+- Never add to the intro: no department, role, clearance or agency connection. It says "interned at the CIA" because that is what LinkedIn shows; never write "worked at" or "former CIA".
+- The intro already says what Tentrus does, so the offer sentence must not repeat it. Use: "I can prepare yours at a fixed price, quoted in writing before I start."
 - Name their contract the way the owner would say it out loud: agency plus plain work, 15 words or fewer. No contract-type jargon (T&M, labor-hour, IDIQ) and no long scope strings copied from the award.
 - Labor-hour and T&M awards may not need a filing. Never say they must file. Ask whether FAR 52.216-7 is in their contract, then say what it means if it is. The honest stake: a late filing can hold up final payments. Nothing scarier.
 - Say "incurred cost submission" once, then "that filing" or "it". Never say "first" unless you know they have never filed. Use "I", not "we".
@@ -31,7 +32,7 @@ Rules:
 - No links or web addresses anywhere, including the sign-off.
 - Generic inbox (info@, contact@): greet "Hi <Company> team," and end the ask with "If this should go to someone else, could you pass it along?" If you know the person but only have a shared inbox, put their first name in the subject.
 - Banned: "Quick question", "15-minute call", "landed", "picked up", "I wanted to reach out", "hope this finds you well", verb-less tagline fragments, em dashes, bullets, bold, links.
-- Under 100 words including the sign-off. The first line after the intro must not repeat the subject.
+- Under 120 words including the sign-off. The first line after the intro must not repeat the subject.
 - Never invent a customer, a metric or a quote. Use only the card's `## Proof`.
 
 Subject: under 8 words, names their company or contract, plain, no clickbait. Example: "Tech2i's CMS contract, one clause to check".
