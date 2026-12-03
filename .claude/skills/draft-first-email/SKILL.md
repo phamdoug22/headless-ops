@@ -25,15 +25,14 @@ No email address and no name plus domain: complete with `summary: "skipped: no r
 
 The bids come from `input.bids` (title, agency, dueDate, place). For a Texas firm with fewer than 2, top up with `pnpm -s gtm tool texas-esbd open '{"trade":"<trade>","near":["<city>"],"n":3}'`. Use only bids due 5 or more days from today. Fewer than 2 usable bids: complete with `summary: "skipped: not enough live bids"`.
 
-Order (the three "about us" lines sit together with no blank line between them):
+Order :
 
 1. Greeting: "Hi <first name>,". Shared inbox (info@, sales@, admin@ with no named owner): "Hi <short company name> team,".
 2. "<Two|Three|An> open bid(s) look(s) like a fit for <their work, from `context`>:" then, after a blank line, one line per bid starting with "- ": "- <plain title>, <agency or place>. Due <Mon D>." plus, when the bid has a sourced `value`, " Last contract ran about $35K a year." (or "About $15K a year, per the notice." when the notice states it). No blank line between bid lines. Biggest sourced value first. Shorten titles to 12 words or fewer. Never invent a bid or change a due date. Drop any bid due more than 6 months out (open-enrollment end dates read as errors).
 3. The intro, word for word: the card's `[sender] intro`, or `intro_defense` only for DoD, intelligence or defense tech/R&D firms.
-4. "You set the price, sign and submit from your own account."
-5. "Your first bid is $250, so you can see the work."
-6. Blank line, then: "Want me to send you the details on the <place or agency> one?" Shared inbox: add a new line "If this should go to someone else, please pass it along."
-7. The card's `[sender] signature`, word for word.
+4. (same line as the intro) "I write the bid, you sign and send it. Your first one is $250."
+5. Blank line, then: "Want the details on the <place or agency> one?" Shared inbox: add a new line "If this should go to someone else, please pass it along."
+6. The card's `[sender] signature`, word for word.
 
 Rules:
 - One idea per line. Short, plain, everyday words.
@@ -62,11 +61,9 @@ An open bid looks like a fit for your tree care crews:
 
 - Landscape Services, TRS headquarters in Austin. Due Dec 23. Last contract ran about $20K a year.
 
-I'm Douglas, in Houston. I write government bids for small firms.
-You set the price, sign and submit from your own account.
-Your first bid is $250, so you can see the work.
+I'm Douglas, in Houston. I write the bid, you sign and send it. Your first one is $250.
 
-Want me to send you the details on the TRS one?
+Want the details on the TRS one?
 
 Best,
 Douglas
