@@ -18,7 +18,8 @@ reject_titles = ["Director of Business Development", "Capture Manager", "Proposa
 [sender]
 name  = "Douglas Pham"
 email = "douglas@tentrus.com"
-intro = "I'm Douglas Pham. I'm starting Tentrus, a bid team for small government contractors. I studied finance and computer science at UT Austin and interned at the CIA."
+intro = "I'm Douglas, in Houston. We write government bids for small firms."
+intro_defense = "I'm Douglas, in Houston. We write government bids for small firms. I studied finance at UT Austin and interned at the CIA."
 signature = "Best,\nDouglas"
 +++
 
