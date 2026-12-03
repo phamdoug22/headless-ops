@@ -25,15 +25,15 @@ No email address and no name plus domain: complete with `summary: "skipped: no r
 
 The bids come from `input.bids` (title, agency, dueDate, place). For a Texas firm with fewer than 2, top up with `pnpm -s gtm tool texas-esbd open '{"trade":"<trade>","near":["<city>"],"n":3}'`. Use only bids due 5 or more days from today. Fewer than 2 usable bids: complete with `summary: "skipped: not enough live bids"`.
 
-Order, each its own short paragraph with a blank line between (the bid lines sit together, one bid per line). The bids come first; who we are comes after:
+Order (the three "about us" lines sit together with no blank line between them):
 
-1. Greeting: "Hi <first name>,".
-2. "<Two|Three> open bids look like a fit for <their work, from `context`>:" then one line per bid: "<plain title>, <agency or place>. Due <Mon D>." and, when the bid has a `value`, add it to the same line: "About $18K a year." or "About $50K." Money is the hook, so lead with the biggest bid first. Federal: name the kind of work and agency they won before ("your VA janitorial work"). Texas: their trade, plus "as a HUB firm" only when `hub` is true. Shorten long titles to the plain work and place, 12 words or fewer. Never invent a bid or change a due date.
-3. The intro, word for word. Use the card's `[sender] intro`. Use `intro_defense` instead only when the card has it AND the firm's past work is for DoD, the intelligence community or defense tech/R&D. Janitorial, grounds, facilities and similar trades always get the plain intro, even on a DoD base.
-4. "You review it and submit it yourself."
-5. "The first one is $250, so you can see the work."
-6. A short close that names one bid: "Want me to start on the <place or agency> one?"
-7. The card's `[sender] signature`, word for word ("Best," then "Douglas").
+1. Greeting: "Hi <first name>,". Shared inbox (info@, sales@, admin@ with no named owner): "Hi <short company name> team,".
+2. "<Two|Three|An> open bid(s) look(s) like a fit for <their work, from `context`>:" then, after a blank line, one line per bid starting with "- ": "- <plain title>, <agency or place>. Due <Mon D>." plus, when the bid has a sourced `value`, " Last contract ran about $35K a year." (or "About $15K a year, per the notice." when the notice states it). No blank line between bid lines. Biggest sourced value first. Shorten titles to 12 words or fewer. Never invent a bid or change a due date. Drop any bid due more than 6 months out (open-enrollment end dates read as errors).
+3. The intro, word for word: the card's `[sender] intro`, or `intro_defense` only for DoD, intelligence or defense tech/R&D firms.
+4. "You set the price, sign and submit from your own account."
+5. "Your first bid is $250, so you can see the work."
+6. Blank line, then: "Want me to send you the details on the <place or agency> one?" Shared inbox: add a new line "If this should go to someone else, please pass it along."
+7. The card's `[sender] signature`, word for word.
 
 Rules:
 - One idea per line. Short, plain, everyday words.
@@ -47,29 +47,26 @@ Rules:
 - Use "we" for the service and "I" for the person writing. No call ask in a first email; offer a call only after they reply.
 - No links or web addresses anywhere, not even the bid's SAM.gov or ESBD link. The mail tool rewrites links. Name the bid so they can find it.
 - Generic inbox (info@, contact@): greet "Hi <Company> team," and end the ask with "If this should go to someone else, could you pass it along?"
-- Banned: "Quick question", "15-minute call", "landed", "picked up", "I wanted to reach out", "hope this finds you well", em dashes, middle dots, bullets, bold, links.
+- Banned: "Quick question", "15-minute call", "landed", "picked up", "I wanted to reach out", "hope this finds you well", em dashes, middle dots, bold, links. The only list allowed is the "- " bid list.
 - Under 130 words including the sign-off.
 - Never invent a customer, a metric or a quote. Use only the card's `## Proof`, which is empty.
 
-Subject: under 8 words, names the work or a bid, plain. Example: "Two VA janitorial bids near Laredo". The first line of the body must not repeat the subject word for word.
+Subject: under 8 words, names the place and the work, plus the due date when there is one bid. Examples: "VA fuel tank bid, due Dec 11", "Brazoria and Harris County grounds bids". No "open", no counts like "Three bids".
 
 Example (Texas):
 
 ```
-Hi James,
+Hi Alex,
 
-Two open bids look like a fit for your grounds crews:
+An open bid looks like a fit for your tree care crews:
 
-Mowing and Grounds Maintenance, Bell County parks. Due Dec 22.
-Tree Trimming and Removal, Texas Parks and Wildlife. Due Dec 28.
+- Landscape Services, TRS headquarters in Austin. Due Dec 23. Last contract ran about $20K a year.
 
-I'm Douglas, in Houston. We write government bids for small firms.
+I'm Douglas, in Houston. I write government bids for small firms.
+You set the price, sign and submit from your own account.
+Your first bid is $250, so you can see the work.
 
-You review it and submit it yourself.
-
-The first one is $250, so you can see the work.
-
-Want me to start on the Bell County one?
+Want me to send you the details on the TRS one?
 
 Best,
 Douglas
