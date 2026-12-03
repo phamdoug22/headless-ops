@@ -25,7 +25,7 @@ describe("outbox", () => {
   it("blocks the usual mistakes", () => {
     expect(lint(good.replace("interned at the CIA", "previously worked at the CIA"))).toHaveLength(1);
     expect(lint(good + "\nSee tentrus.com")).toHaveLength(1);
-    expect(lint(good.replace(", and now", " — and now"))).toHaveLength(1);
+    expect(lint(good.replace(". I studied", " — I studied"))).toHaveLength(1);
     expect(lint(good + " If DCAA sends it back, we fix it free.")).toHaveLength(1);
   });
 
