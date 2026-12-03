@@ -18,7 +18,7 @@ reject_titles = ["CFO", "Controller", "Contracts Manager", "Director of Contract
 [sender]
 name  = "Douglas Pham"
 email = "douglas@tentrus.com"
-intro = "I'm Douglas, founder of Tentrus. I studied finance and computer science at UT Austin, interned at the CIA, and now prepare incurred cost submissions for small government contractors."
+intro = "I'm Douglas Pham. I'm starting Tentrus to prepare incurred cost submissions for small government contractors. I studied finance and computer science at UT Austin and interned at the CIA."
 signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
