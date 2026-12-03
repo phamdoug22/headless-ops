@@ -1,0 +1,236 @@
+{
+ "totalRecords": 10,
+ "limit": 1000,
+ "offset": 0,
+ "opportunitiesData": [
+  {
+   "noticeId": "a001",
+   "title": "Janitorial Services, Example VA Outpatient Clinic",
+   "solicitationNumber": "SOL-a001",
+   "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-19T14:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Laredo"
+    },
+    "state": {
+     "code": "TX"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a001/view"
+  },
+  {
+   "noticeId": "a002",
+   "title": "Custodial Services, Example Army Reserve Center",
+   "solicitationNumber": "SOL-a002",
+   "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.W6QK ACC-PICA",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SDVOSBC",
+   "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+   "responseDeadLine": "2026-12-23T10:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Killeen"
+    },
+    "state": {
+     "code": "TX"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a002/view"
+  },
+  {
+   "noticeId": "a003",
+   "title": "Floor Care, Example Federal Building",
+   "solicitationNumber": "SOL-a003",
+   "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-30T10:00:00-06:00",
+   "naicsCode": "561790",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": null,
+   "uiLink": "https://sam.gov/opp/a003/view"
+  },
+  {
+   "noticeId": "a004",
+   "title": "Janitorial Services, Example Clinic, Due Too Soon",
+   "solicitationNumber": "SOL-a004",
+   "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-04T10:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Austin"
+    },
+    "state": {
+     "code": "TX"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a004/view"
+  },
+  {
+   "noticeId": "a005",
+   "title": "Janitorial Services, Unrestricted",
+   "solicitationNumber": "SOL-a005",
+   "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "",
+   "typeOfSetAsideDescription": "",
+   "responseDeadLine": "2026-12-20T10:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Dallas"
+    },
+    "state": {
+     "code": "TX"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a005/view"
+  },
+  {
+   "noticeId": "a006",
+   "title": "Hex Bolts",
+   "solicitationNumber": "SOL-a006",
+   "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA LAND AND MARITIME",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-20T10:00:00-06:00",
+   "naicsCode": "332722",
+   "classificationCode": "5306",
+   "active": "Yes",
+   "placeOfPerformance": null,
+   "uiLink": "https://sam.gov/opp/a006/view"
+  },
+  {
+   "noticeId": "a007",
+   "title": "Janitorial Services, Big Base",
+   "solicitationNumber": "SOL-a007",
+   "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.W6QK ACC-PICA",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-20T10:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "El Paso"
+    },
+    "state": {
+     "code": "TX"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a007/view",
+   "award": {
+    "amount": "2400000"
+   }
+  },
+  {
+   "noticeId": "a008",
+   "title": "Grounds Maintenance, Example Lake Project",
+   "solicitationNumber": "SOL-a008",
+   "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.W6QK ACC-PICA",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-21T10:00:00-06:00",
+   "naicsCode": "561730",
+   "classificationCode": "S208",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Tulsa"
+    },
+    "state": {
+     "code": "OK"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a008/view"
+  },
+  {
+   "noticeId": "a009",
+   "title": "Janitorial Services, Out of State",
+   "solicitationNumber": "SOL-a009",
+   "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-21T10:00:00-06:00",
+   "naicsCode": "561720",
+   "classificationCode": "S201",
+   "active": "Yes",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Spokane"
+    },
+    "state": {
+     "code": "WA"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a009/view"
+  },
+  {
+   "noticeId": "a010",
+   "title": "Lawn Mowing, Canceled",
+   "solicitationNumber": "SOL-a010",
+   "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.W6QK ACC-PICA",
+   "postedDate": "2026-11-20",
+   "type": "Combined Synopsis/Solicitation",
+   "baseType": "Combined Synopsis/Solicitation",
+   "typeOfSetAside": "SBA",
+   "typeOfSetAsideDescription": "Total Small Business Set-Aside (FAR 19.5)",
+   "responseDeadLine": "2026-12-21T10:00:00-06:00",
+   "naicsCode": "561730",
+   "classificationCode": "S208",
+   "active": "No",
+   "placeOfPerformance": {
+    "city": {
+     "name": "Lawton"
+    },
+    "state": {
+     "code": "OK"
+    }
+   },
+   "uiLink": "https://sam.gov/opp/a010/view"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "limit": 100,
+ "results": [
+  {
+   "internal_id": 1,
+   "Award ID": "EX1",
+   "Recipient Name": "EXAMPLE JANITORIAL GROUP LLC",
+   "Recipient UEI": "EXJAN0000001",
+   "Recipient Location": {
+    "city_name": "SAN ANTONIO",
+    "state_code": "TX",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-11-02",
+   "Start Date": "2026-11-02",
+   "End Date": "2027-09-30",
+   "Award Amount": 412000.0,
+   "Awarding Agency": "Department of Veterans Affairs",
+   "Awarding Sub Agency": "Department of Veterans Affairs",
+   "NAICS": {
+    "code": "561720",
+    "description": "JANITORIAL SERVICES"
+   },
+   "PSC": {
+    "code": "S201",
+    "description": "HOUSEKEEPING- CUSTODIAL JANITORIAL"
+   },
+   "Description": "JANITORIAL SERVICES AT EXAMPLE VA CLINIC",
+   "generated_internal_id": "CONT_AWD_EX1_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-1-C"
+  },
+  {
+   "internal_id": 2,
+   "Award ID": "EX2",
+   "Recipient Name": "EXAMPLE JANITORIAL GROUP LLC",
+   "Recipient UEI": "EXJAN0000001",
+   "Recipient Location": {
+    "city_name": "SAN ANTONIO",
+    "state_code": "TX",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-05-14",
+   "Start Date": "2026-05-14",
+   "End Date": "2027-09-30",
+   "Award Amount": 98000.0,
+   "Awarding Agency": "Department of the Interior",
+   "Awarding Sub Agency": "National Park Service",
+   "NAICS": {
+    "code": "561720",
+    "description": "JANITORIAL SERVICES"
+   },
+   "PSC": {
+    "code": "S201",
+    "description": "HOUSEKEEPING- CUSTODIAL JANITORIAL"
+   },
+   "Description": "CUSTODIAL SERVICES, EXAMPLE NATIONAL MONUMENT",
+   "generated_internal_id": "CONT_AWD_EX2_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-2-C"
+  },
+  {
+   "internal_id": 3,
+   "Award ID": "EX3",
+   "Recipient Name": "SAMPLE GROUNDS CO",
+   "Recipient UEI": "EXGRD0000002",
+   "Recipient Location": {
+    "city_name": "TULSA",
+    "state_code": "OK",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-10-20",
+   "Start Date": "2026-10-20",
+   "End Date": "2027-09-30",
+   "Award Amount": 150000.0,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Department of the Army",
+   "NAICS": {
+    "code": "561730",
+    "description": "LANDSCAPING SERVICES"
+   },
+   "PSC": {
+    "code": "S208",
+    "description": "HOUSEKEEPING- LANDSCAPING/GROUNDSKEEPING"
+   },
+   "Description": "GROUNDS MAINTENANCE, EXAMPLE ARMY RESERVE CENTER",
+   "generated_internal_id": "CONT_AWD_EX3_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-3-C"
+  },
+  {
+   "internal_id": 4,
+   "Award ID": "EX4",
+   "Recipient Name": "PARTS EXAMPLE SUPPLY INC",
+   "Recipient UEI": "EXPRT0000003",
+   "Recipient Location": {
+    "city_name": "DAYTON",
+    "state_code": "OH",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-11-10",
+   "Start Date": "2026-11-10",
+   "End Date": "2027-09-30",
+   "Award Amount": 60000.0,
+   "Awarding Agency": "Department of Defense",
+   "Awarding Sub Agency": "Defense Logistics Agency",
+   "NAICS": {
+    "code": "561990",
+    "description": "ALL OTHER SUPPORT SERVICES"
+   },
+   "PSC": {
+    "code": "5340",
+    "description": "HARDWARE, COMMERCIAL"
+   },
+   "Description": "BRACKETS",
+   "generated_internal_id": "CONT_AWD_EX4_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-4-C"
+  },
+  {
+   "internal_id": 5,
+   "Award ID": "EX5",
+   "Recipient Name": "EXAMPLE STATE UNIVERSITY",
+   "Recipient UEI": "EXUNI0000004",
+   "Recipient Location": {
+    "city_name": "AUSTIN",
+    "state_code": "TX",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-09-01",
+   "Start Date": "2026-09-01",
+   "End Date": "2027-09-30",
+   "Award Amount": 200000.0,
+   "Awarding Agency": "Department of Energy",
+   "Awarding Sub Agency": "Department of Energy",
+   "NAICS": {
+    "code": "541720",
+    "description": "R&D"
+   },
+   "PSC": {
+    "code": "AJ11",
+    "description": "R&D"
+   },
+   "Description": "STUDY",
+   "generated_internal_id": "CONT_AWD_EX5_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-5-C"
+  },
+  {
+   "internal_id": 6,
+   "Award ID": "EX6",
+   "Recipient Name": "FARAWAY IT EXAMPLE LLC",
+   "Recipient UEI": "EXFAR0000005",
+   "Recipient Location": {
+    "city_name": "BOISE",
+    "state_code": "ID",
+    "country_name": "UNITED STATES"
+   },
+   "Base Obligation Date": "2026-08-01",
+   "Start Date": "2026-08-01",
+   "End Date": "2027-09-30",
+   "Award Amount": 300000.0,
+   "Awarding Agency": "Department of Agriculture",
+   "Awarding Sub Agency": "Forest Service",
+   "NAICS": {
+    "code": "541512",
+    "description": "COMPUTER SYSTEMS DESIGN SERVICES"
+   },
+   "PSC": {
+    "code": "DA01",
+    "description": "IT AND TELECOM- BUSINESS APPLICATION"
+   },
+   "Description": "HELP DESK SUPPORT",
+   "generated_internal_id": "CONT_AWD_EX6_9700_-NONE-_-NONE-",
+   "recipient_id": "rid-6-C"
+  }
+ ],
+ "page_metadata": {
+  "page": 1,
+  "hasNext": false
+ }
+}

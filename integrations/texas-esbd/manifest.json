@@ -1,0 +1,17 @@
+{
+  "name": "texas-esbd",
+  "kind": "pull",
+  "description": "Open Texas ESBD bids in trades a small HUB firm can win (janitorial, landscaping, facilities and similar), read from ESBD CSV exports or saved listing pages dropped in data/inbox/esbd/. No network: txsmartbuy.gov disallows crawlers. No key.",
+  "env": [],
+  "events": ["texas-esbd.bid.open"],
+  "skills": ["daily-bids"],
+  "schedule": "50 6 * * 1-5",
+  "defaults": {
+    "settings": {
+      "inbox_dir": "inbox/esbd",
+      "min_days_left": 5,
+      "trades": ["janitorial", "landscaping", "facilities", "security", "waste", "moving"],
+      "live_fetch": false
+    }
+  }
+}

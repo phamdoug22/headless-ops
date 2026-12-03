@@ -8,8 +8,10 @@ import { readDigestInput, writeDigest } from "./digest.ts";
 import { phaseOf, score, weightsFrom, type Facts } from "./score.ts";
 import { cleanName, keyOf, mapLimit, seed, type Seen } from "./recipients.ts";
 import { HELD_EVENT, pullHeld } from "./held.ts";
+import { SET_ASIDE_EVENT, pullSetAside } from "./set-aside.ts";
 
 export { cleanName, keyOf } from "./recipients.ts";
+export { SET_ASIDE_EVENT } from "./set-aside.ts";
 
 export const EVENT = "usaspending.award.new";
 const FY2021 = "2020-10-01";
@@ -50,12 +52,18 @@ export function groupByRecipient(awards: Award[]): Group[] {
 
 const list = (v: unknown, fallback: string[]) => (Array.isArray(v) ? (v as string[]) : fallback);
 
-/** Both lenses: new cost-type awards, then held money when `held_money` is set and not disabled. */
+const lensOn = (v: unknown, unset: boolean) => (v && typeof v === "object" ? (v as Record<string, unknown>).enabled !== false : unset);
+
+/**
+ * Three lenses. The ICS lenses (new cost-type awards, held money) and the bid-team lens (set-aside services
+ * firms matched to open SAM.gov bids). `new_award` runs unless `enabled: false`; the other two run only when set.
+ */
 export async function pull(ctx: PullContext): Promise<Signal[]> {
-  const fresh = await pullNew(ctx);
-  const h = ctx.settings.held_money as Record<string, unknown> | undefined;
-  if (!h || h.enabled === false) return fresh;
-  return [...fresh, ...(await pullHeld(ctx))];
+  const out: Signal[] = [];
+  if (lensOn(ctx.settings.new_award, true)) out.push(...(await pullNew(ctx)));
+  if (lensOn(ctx.settings.held_money, false)) out.push(...(await pullHeld(ctx)));
+  if (lensOn(ctx.settings.set_aside, false)) out.push(...(await pullSetAside(ctx)));
+  return out;
 }
 
 /** The new-award lens: first cost-type, Phase II and T&M awards signed in the lookback window. */
@@ -164,10 +172,11 @@ export async function pullNew(ctx: PullContext): Promise<Signal[]> {
 
 const DIGESTED = () => resolve(DATA_DIR, "state", "usaspending-digested.json");
 
-/** The top `n` scored leads from recent pulls that no digest has used yet. `lens: "held"` reads the held-money lens. */
+/** The top `n` scored leads from recent pulls that no digest has used yet. `lens: "held"` or `"set-aside"` reads that lens. */
 export async function top(input: Record<string, unknown>, _settings: Settings): Promise<unknown> {
   const n = Number(input.n ?? 15);
-  const event = input.lens === "held" || input.lens === "held-money" ? HELD_EVENT : EVENT;
+  const lens = String(input.lens ?? "");
+  const event = lens === "held" || lens === "held-money" ? HELD_EVENT : lens === "set-aside" || lens === "fed-set-aside-services" ? SET_ASIDE_EVENT : EVENT;
   const days = Number(input.days ?? 14);
   const cutoff = Date.now() - days * 86_400_000;
   const used = readJson<Record<string, string>>(DIGESTED(), {});

@@ -1,15 +1,36 @@
 {
   "name": "usaspending",
   "kind": "pull",
-  "description": "Cost-type and T&M contract awards to small businesses from USAspending.gov, scored for ICE fit: new awards, plus older fee-bearing cost-plus work whose fee can be held (held money). One signal per new recipient. No key.",
-  "env": [],
-  "events": ["usaspending.award.new", "usaspending.award.held"],
-  "skills": ["daily-leads"],
+  "description": "Contract awards to small businesses from USAspending.gov. Bid-team lens: small services firms with set-aside wins, matched to open SAM.gov bids (needs a free SAM_API_KEY; skips without it). Paused ICS lenses: new cost-type awards and held money. No key for USAspending.",
+  "env": [
+    {
+      "name": "SAM_API_KEY",
+      "required": false,
+      "about": "Free public key from sam.gov (sign in, Account Details, API Key). Only the set_aside lens uses it; without it that lens skips with a log line."
+    }
+  ],
+  "events": [
+    "usaspending.firm.set-aside",
+    "usaspending.award.new",
+    "usaspending.award.held"
+  ],
+  "skills": [
+    "daily-bids",
+    "daily-leads"
+  ],
   "schedule": "0 7 * * 1-5",
   "defaults": {
     "settings": {
       "lookback_days": 120,
-      "pricing_codes": ["R", "S", "T", "U", "V", "Y", "Z"],
+      "pricing_codes": [
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "Y",
+        "Z"
+      ],
       "max_pages": 20,
       "max_lookups": 200,
       "min_award": 150000,
