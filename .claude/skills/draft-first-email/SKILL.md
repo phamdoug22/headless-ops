@@ -28,7 +28,7 @@ The bids come from `input.bids` (title, agency, dueDate, place). For a Texas fir
 Order, each its own short paragraph with a blank line between (the bid lines sit together, one bid per line). The bids come first; who we are comes after:
 
 1. Greeting: "Hi <first name>,".
-2. "<Two|Three> open bids look like a fit for <their work, from `context`>:" then one line per bid: "<plain title>, <agency or place>. Due <Mon D>." Federal: name the kind of work and agency they won before ("your VA janitorial work"). Texas: their trade, plus "as a HUB firm" only when `hub` is true. Shorten long titles to the plain work and place, 12 words or fewer. Never invent a bid or change a due date.
+2. "<Two|Three> open bids look like a fit for <their work, from `context`>:" then one line per bid: "<plain title>, <agency or place>. Due <Mon D>." and, when the bid has a `value`, add it to the same line: "About $18K a year." or "About $50K." Money is the hook, so lead with the biggest bid first. Federal: name the kind of work and agency they won before ("your VA janitorial work"). Texas: their trade, plus "as a HUB firm" only when `hub` is true. Shorten long titles to the plain work and place, 12 words or fewer. Never invent a bid or change a due date.
 3. The intro, word for word. Use the card's `[sender] intro`. Use `intro_defense` instead only when the card has it AND the firm's past work is for DoD, the intelligence community or defense tech/R&D. Janitorial, grounds, facilities and similar trades always get the plain intro, even on a DoD base.
 4. "You review it and submit it yourself."
 5. "The first one is $250, so you can see the work."
@@ -40,6 +40,7 @@ Rules:
 - Never add to the intro: no department, role, clearance or agency connection. Never say "starting" or "new". `intro_defense` says "interned at the CIA" because that is what LinkedIn shows; never write "worked at" or "former CIA".
 - Never promise a win, a win rate or an award, and never say HUB status or a set-aside wins it. We prepare; they decide and submit.
 - Never claim a CPA, a certification, a license or past performance of our own.
+- A dollar figure appears only when the bid's `value` says where it came from (`valueSource`: the solicitation's own estimate or historical spend, or the last award for the same work on USAspending). Round it ("About $18K a year"), never add to it, never guess one, and never call it what they will earn. No `value`: say nothing about size.
 - Never ask for a password, a login or account access. They submit from their own account.
 - Never name our vendors or tools.
 - No price beyond the first bid in a first email. Other prices (about $750 per small bid, $1,500 to $2,500 per full RFP, $295 a month for bid matching, no success fees) only in a reply when they ask.

@@ -51,6 +51,15 @@ HUB status counts only when the directory export or the firm's own site says so.
 
 Skip a firm already in an earlier digest: `grep -il "<domain>" data/digests/*-bids.md`.
 
+## 3b. Put a dollar figure on each bid (budget: 1 minute per bid)
+
+Owners decide on money first, so try to size every bid you keep. In order:
+1. The solicitation itself: search its text for "historical", "estimated", "not to exceed", "budget" or "annual". TWC-style IFBs often say what past contracts paid.
+2. SAM.gov notices: an "estimated value" or a prior award number in the notice.
+3. The last award for the same work at the same agency on USAspending (`pnpm -s gtm tool usaspending top` data, or the award search) when the title and place clearly match.
+
+Set `value` (for example "$15K to $21K a year") and `valueSource` (for example "TWC IFB section 3.22") on the bid. Nothing solid: leave both empty. Never estimate from scratch.
+
 ## 4. Research each firm (budget: about 2 minutes each)
 
 Find the website: WebSearch `"<name>" <city> <state>`, or `curl -sL "https://html.duckduckgo.com/html/?q=<name>+<city>"`. Confirm it is the same company (name, town, kind of work). No confident match: leave Website empty and say so.
