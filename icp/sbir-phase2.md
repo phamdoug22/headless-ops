@@ -2,7 +2,7 @@
 # Machine-read config. Keep the `key = value` shape.
 name     = "Small firm with a new SBIR or STTR Phase II"
 priority = 1          # 1 is highest. 0 means retired: never source or draft for it.
-status   = "active"   # active | experiment | paused
+status   = "paused"   # paused Dec 2 2026: the offer is now the bid team (fed-set-aside-services, tx-hub-facilities)
 source   = "usaspending"   # the pull that finds them; its signals carry card = "sbir-phase2"
 
 [fit]
@@ -22,6 +22,8 @@ signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # Small firm with a new SBIR or STTR Phase II
+
+> Paused Dec 2 2026. Tentrus now sells bid preparation, not incurred cost submissions. Do not source or draft for this card. Kept for reference.
 
 A founder-run tech company that just won a cost-type Phase II from DoD, NASA or Space Force. Often its first cost-plus contract.
 

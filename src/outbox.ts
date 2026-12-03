@@ -76,6 +76,13 @@ export function lint(body: string): string[] {
   if (/worked (at|for) the CIA|former CIA|ex-CIA/i.test(body)) problems.push('overstates the CIA internship (say "interned at the CIA")');
   if (/quick question|15[- ]minute|hope this finds you|wanted to reach out/i.test(body)) problems.push("uses a banned phrase");
   if (/free fix|fix it free|guarantee/i.test(body)) problems.push("promises a guarantee");
+  if (/[·•]/.test(body)) problems.push("has a middle dot or bullet");
+  if (/\b(you('ll| will)|we('ll| will)|you're going to) win\b|\bwin rate\b|\bsure (win|thing)\b/i.test(body)) problems.push("promises a win");
+  if (/\b(we are|we're|i am|i'm|as) (a |an )?(cpa|certified|licensed|accredited)\b|\bcertified (bid|proposal|grant) (writer|team|professional|manager)/i.test(body)) {
+    problems.push("claims a CPA or a certification");
+  }
+  if (/\b(anthropic|telnyx|retell|openai|chatgpt)\b/i.test(body)) problems.push("names a vendor");
+  if (/\bpasswords?\b|\bcredentials\b/i.test(body)) problems.push("mentions passwords or credentials");
   const words = body.trim().split(/\s+/).length;
   if (words > 130) problems.push(`too long (${words} words)`);
   return problems;
@@ -95,9 +102,9 @@ function domainOf(email: string): string | undefined {
 export function parts(body: string): { greeting: string; ask: string } {
   const lines = body.split("\n").map((l) => l.trim()).filter(Boolean);
   const greeting = lines[0]?.endsWith(",") ? lines[0] : "Hi,";
-  const signoff = lines.findIndex((l) => /^thanks,?$/i.test(l));
+  const signoff = lines.findIndex((l) => /^(thanks|best),?$/i.test(l));
   const before = signoff > 0 ? lines.slice(0, signoff) : lines;
-  const ask = [...before].reverse().find((l) => l.includes("?")) ?? "Is the clause in yours? A yes or no is plenty.";
+  const ask = [...before].reverse().find((l) => l.includes("?")) ?? "Is this worth a look? A yes or no is plenty.";
   return { greeting, ask };
 }
 
@@ -249,11 +256,11 @@ export async function sendTick(now = new Date()): Promise<string> {
 const DAY = 86_400_000;
 
 export function bumpBody(greeting: string, ask: string): string {
-  return `${greeting}\n\nBumping this in case it got buried. ${ask}\n\nThanks,\nDouglas`;
+  return `${greeting}\n\nBumping this in case it got buried. ${ask}\n\nBest,\nDouglas`;
 }
 
 export function finalBody(greeting: string): string {
-  return `${greeting}\n\nI'll stop here so I'm not crowding your inbox. If the filing ever turns into a headache, I'm easy to find.\n\nThanks,\nDouglas`;
+  return `${greeting}\n\nI'll stop here so I'm not crowding your inbox. If it's ever useful down the road, just reply.\n\nBest,\nDouglas`;
 }
 
 /** Midday: catch replies, then draft day-4 bumps and day-10 last notes for the next morning. */

@@ -5,6 +5,8 @@ description: Turn the day's top scored USAspending leads (new cost-type awards, 
 
 # daily-leads
 
+> Paused Dec 2 2026 with the ICS offer. Its schedule is commented out in `gtm.config.yaml` and the usaspending `new_award` and `held_money` lenses are off. The bid team runs `/daily-bids` instead.
+
 You run headless. Nobody is watching. Never ask a question; make the call and say what you assumed. Nothing here sends an email, fills a form or posts anything.
 
 ## 1. Read the payload

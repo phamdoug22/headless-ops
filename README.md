@@ -72,7 +72,8 @@ Schedules use the box's local time. Day-of-month and day-of-week must both match
 | signal | `rb2b` | an identified website visitor |
 | pull | `github-stargazers` | new stargazers of your repos, daily |
 | pull | `hn-reddit-keywords` | daily keyword scan of HN and Reddit, digest to Slack |
-| pull | `usaspending` | new cost-type and T&M awards to small businesses, plus older cost-plus work whose fee can be held, scored, deduped by UEI. No key |
+| pull | `usaspending` | small services firms with set-aside wins, matched to open SAM.gov bids (free `SAM_API_KEY`; the lens skips without it). Paused: new cost-type awards and held money. No key for USAspending |
+| pull | `texas-esbd` | open Texas ESBD bids in trades a small HUB firm can win, from CSV exports dropped in `data/inbox/esbd/` (the site disallows crawlers, so nothing is fetched) |
 | tool | `exa` | web search inside skills |
 | tool | `apollo` | company and person enrichment |
 | write | `attio` | upsert company and person, add a note |
@@ -88,7 +89,8 @@ Each folder has a manifest, the code, a recorded fixture and a test. See `integr
 | `pre-demo-brief` | booking | brief to Slack before the call |
 | `draft-first-email` | manual or signal | one email draft, stored at `/drafts` for review |
 | `daily-digest` | schedule or keyword pull | one Slack message |
-| `daily-leads` | weekday schedule after the usaspending pull | researched leads in `data/digests/<date>.md`, `.csv`, `-held-money.csv` and `.json` |
+| `daily-bids` | weekday schedule after the usaspending and texas-esbd pulls | firms matched to live bids in `data/digests/<date>-bids.md`, best ones handed to the drafter |
+| `daily-leads` | paused (ICS offer) | researched leads in `data/digests/<date>.md`, `.csv`, `-held-money.csv` and `.json` |
 | `setup` | you, in Claude Code | walks you through setup |
 | `new-integration` | you, in Claude Code | scaffolds an integration |
 
@@ -104,7 +106,7 @@ The server applies the writes and keeps the drafts. Skills read tools with `pnpm
 
 ## ICP cards
 
-`icp/*.md` holds one card per segment: TOML frontmatter for the machine (fit, titles, sender) and prose for Claude (pitch, proof, signals, disqualifiers). Skills read every card to judge fit and to draft. Start from any card in `icp/` (for example `icp/sbir-phase2.md`).
+`icp/*.md` holds one card per segment: TOML frontmatter for the machine (fit, titles, sender) and prose for Claude (pitch, proof, signals, disqualifiers). Skills read every card to judge fit and to draft. Start from any card in `icp/` (for example `icp/fed-set-aside-services.md`). A card with `status = "paused"` is kept for reference; skills skip it.
 
 ## Claude auth and cost
 

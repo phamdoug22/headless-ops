@@ -2,7 +2,7 @@
 # Machine-read config. Keep the `key = value` shape.
 name     = "Small govcon CPA firms and ex-DCAA consultants"
 priority = 3
-status   = "experiment"
+status   = "paused"   # paused Dec 2 2026: the offer is now the bid team (fed-set-aside-services, tx-hub-facilities)
 source   = "manual"        # no automated source yet. Research by hand or with a research skill.
 
 [fit]
@@ -20,6 +20,8 @@ signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # Small govcon CPA firms and ex-DCAA consultants
+
+> Paused Dec 2 2026. Tentrus now sells bid preparation, not incurred cost submissions. Do not source or draft for this card. Kept for reference.
 
 Partners, not buyers. A small CPA firm or a solo ex-DCAA auditor who turns away incurred cost work in spring because they run out of hours.
 

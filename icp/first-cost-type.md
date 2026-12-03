@@ -2,7 +2,7 @@
 # Machine-read config. Keep the `key = value` shape.
 name     = "First cost-plus or T&M award"
 priority = 1
-status   = "active"
+status   = "paused"   # paused Dec 2 2026: the offer is now the bid team (fed-set-aside-services, tx-hub-facilities)
 source   = "usaspending"   # signals carry card = "first-cost-type"
 
 [fit]
@@ -22,6 +22,8 @@ signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # First cost-plus or T&M award
+
+> Paused Dec 2 2026. Tentrus now sells bid preparation, not incurred cost submissions. Do not source or draft for this card. Kept for reference.
 
 A small business that just signed its first cost-reimbursable, cost-plus, time-and-materials or labor-hour contract, as a prime or a sub.
 

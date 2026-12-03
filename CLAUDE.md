@@ -9,8 +9,8 @@ A human approves anything that goes to a prospect.
 ```
 src/              core (~1k lines): config, queue, pnpm gtm doctor|list|add|tool|run|pull|webhook|jobsner, signals, cron, routes, cli
 integrations/     opt-in shop: <name>/{manifest.json,index.ts,fixtures/,*.test.ts}
-.claude/skills/   the skills Claude pnpm gtm doctor|list|add|tool|run|pull|webhook|jobss: research-company, pre-demo-brief, draft-first-email, daily-digest, setup, new-integration
-icp/              ICP cards: TOML frontmatter + prose. Skills read them for fit and pitch
+.claude/skills/   the skills Claude pnpm gtm doctor|list|add|tool|run|pull|webhook|jobss: research-company, pre-demo-brief, draft-first-email, daily-bids, daily-leads (paused), daily-digest, setup, new-integration
+icp/              ICP cards: TOML frontmatter + prose. Skills read them for fit and pitch. status = "paused" means skip
 docs/, deploy/    production setup (Cloudflare Tunnel, launchd)
 data/             pnpm gtm doctor|list|add|tool|run|pull|webhook|jobstime state (git-ignored): jobs, logs, drafts, signals.jsonl
 gtm.config.yaml   what is enabled, event -> skill routes, schedules, settings

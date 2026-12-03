@@ -2,7 +2,7 @@
 # Machine-read config. Keep the `key = value` shape.
 name     = "Small services firm on T&M or cost work"
 priority = 2
-status   = "active"
+status   = "paused"   # paused Dec 2 2026: the offer is now the bid team (fed-set-aside-services, tx-hub-facilities)
 source   = "usaspending"   # signals carry card = "services-small"
 
 [fit]
@@ -22,6 +22,8 @@ signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # Small services firm on T&M or cost work
+
+> Paused Dec 2 2026. Tentrus now sells bid preparation, not incurred cost submissions. Do not source or draft for this card. Kept for reference.
 
 A small government services firm with time-and-materials, labor-hour or cost-type work and one finance person on QuickBooks.
 

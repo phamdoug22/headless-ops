@@ -2,7 +2,7 @@
 # Machine-read config. Keep the `key = value` shape.
 name     = "Fee held on an older cost-plus contract"
 priority = 1
-status   = "active"
+status   = "paused"   # paused Dec 2 2026: the offer is now the bid team (fed-set-aside-services, tx-hub-facilities)
 source   = "usaspending"   # signals carry card = "held-money", event usaspending.award.held
 
 [fit]
@@ -23,6 +23,8 @@ signature = "Douglas Pham\nFounder, Tentrus"
 +++
 
 # Fee held on an older cost-plus contract
+
+> Paused Dec 2 2026. Tentrus now sells bid preparation, not incurred cost submissions. Do not source or draft for this card. Kept for reference.
 
 A small firm with a cost-plus fixed fee, award fee or incentive fee contract that ended, or started 2 or more years ago. Part of their fee can be held until they file and close out.
 
