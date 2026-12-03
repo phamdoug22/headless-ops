@@ -34,6 +34,8 @@ export interface OutboxItem {
 
 interface State {
   paused?: boolean;
+  /** No send before this time. Set after each send so gaps vary and the mail looks hand-sent. */
+  nextSendAt?: string;
   items: OutboxItem[];
 }
 
@@ -42,6 +44,10 @@ export interface OutboxSettings {
   cutoff_hour?: number;
   bump_after_days?: number;
   final_after_days?: number;
+  /** Random wait after each send, [min, max] minutes. Unset means send on every tick. */
+  send_gap_minutes?: [number, number];
+  /** Random delay before the day's first send, up to this many minutes. */
+  start_delay_minutes?: number;
 }
 
 let settings: OutboxSettings = {};
@@ -50,6 +56,11 @@ export function configureOutbox(s: OutboxSettings | undefined): void {
 }
 
 const cap = () => Number(settings.daily_cap ?? 5);
+/** A whole number of minutes from min to max, inclusive, as milliseconds. */
+export function randomGapMs(min: number, max: number, rand = Math.random): number {
+  return (min + Math.floor(rand() * (max - min + 1))) * 60_000;
+}
+
 const cutoffHour = () => Number(settings.cutoff_hour ?? 21);
 const PATH = () => resolve(DATA_DIR, "state", "outbox.json");
 const load = (): State => readJson<State>(PATH(), { items: [] });
@@ -176,6 +187,14 @@ export async function sendTick(now = new Date()): Promise<string> {
   const s = load();
   if (s.paused) return "paused";
   if (!footer()) return "no footer address";
+  const gap = settings.send_gap_minutes;
+  if (gap) {
+    if (!s.nextSendAt || !sameDay(new Date(s.nextSendAt), now)) {
+      s.nextSendAt = new Date(now.getTime() + randomGapMs(0, Number(settings.start_delay_minutes ?? 0))).toISOString();
+      save(s);
+    }
+    if (now < new Date(s.nextSendAt)) return `waiting until ${new Date(s.nextSendAt).toLocaleTimeString()}`;
+  }
   const cutoff = lastCutoff(now);
   const sentFirstsToday = s.items.filter((i) => i.kind === "first" && i.sentAt && sameDay(new Date(i.sentAt), now)).length;
   const next = s.items.find(
@@ -222,6 +241,7 @@ export async function sendTick(now = new Date()): Promise<string> {
   next.threadId = sent.threadId;
   const msgs = await g.getThread(sent.threadId).catch(() => []);
   next.messageIdHeader = msgs.find((m) => m.id === sent.messageId)?.messageIdHeader;
+  if (gap) s.nextSendAt = new Date(now.getTime() + randomGapMs(gap[0], gap[1])).toISOString();
   save(s);
   return `sent ${next.kind} to ${next.to}`;
 }

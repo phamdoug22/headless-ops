@@ -29,10 +29,10 @@ schedules:
     pull: usaspending
     skill: daily-leads
     input: { top: 15, held_top: 10, draft_top: 5 }
-  # The outbox. Drafts made before 9pm go out the next weekday from 8am, one every 3 minutes.
+  # The outbox. Drafts made before 9pm go out the next weekday from 8am, at uneven gaps (send_gap_minutes).
   # Delete a draft in Gmail to skip it. `pnpm gtm outbox pause` stops everything.
   - name: outbox-send
-    cron: "*/3 8-9 * * 1-5"
+    cron: "* 8-10 * * 1-5"   # checks every minute, sends only when the random gap is up
     task: outbox-send
   - name: outbox-followups   # catch replies, draft day-4 bumps and last notes
     cron: "0 12 * * 1-5"
@@ -48,6 +48,8 @@ settings:
     cutoff_hour: 21       # drafts made before this hour go out the next weekday morning
     bump_after_days: 3    # one-line bump this many days after the first email
     final_after_days: 6   # last note this many days after the bump
+    start_delay_minutes: 20    # first send lands at a random minute between 8:00 and 8:20
+    send_gap_minutes: [4, 13]  # then a random 4 to 13 minutes between sends, so times look hand-sent
   usaspending:
     # DoD contract data reaches USAspending about 90 days late, so the window is wider than the
     # 120 days we call "new". The seen-list in data/state/usaspending.json keeps repeats out.

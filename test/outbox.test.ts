@@ -57,3 +57,12 @@ describe("recipient binding", () => {
     expect(recipientMatchesLead("owner@gmail.com", { email: "owner@gmail.com", domain: "gmail.com" })).toBe(true);
   });
 });
+
+describe("send gaps", () => {
+  it("picks whole minutes inside the range, ends included", async () => {
+    const { randomGapMs } = await import("../src/outbox.ts");
+    expect(randomGapMs(4, 13, () => 0)).toBe(4 * 60_000);
+    expect(randomGapMs(4, 13, () => 0.9999)).toBe(13 * 60_000);
+    expect(randomGapMs(0, 0, () => 0.5)).toBe(0);
+  });
+});
