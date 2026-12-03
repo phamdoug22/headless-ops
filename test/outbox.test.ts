@@ -3,7 +3,7 @@ import { bumpBody, lastCutoff, lint, parts } from "../src/outbox.ts";
 
 const good = `Hi Par,
 
-I'm Douglas, founder of Tentrus. I studied finance at UT Austin, interned at the CIA, and now prepare incurred cost submissions for small government contractors.
+I'm Douglas, founder of Tentrus. I studied finance and computer science at UT Austin, interned at the CIA, and now prepare incurred cost submissions for small government contractors.
 
 I saw Tech2i started the CMS data governance work in August.
 
